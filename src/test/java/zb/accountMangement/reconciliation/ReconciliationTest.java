@@ -135,6 +135,40 @@ class ReconciliationTest extends ApiTest {
 		assertReported(sql, rejectedBy, expected);
 	}
 
+	@ParameterizedTest
+	@CsvSource(delimiter = '|', quoteCharacter = '~', value = {
+			"update account set member_id = -1 where id = {cash} | `fk_account_member` | R-10 cash",
+			// 없는 계좌에 거래를 남기면 짝이 되는 시스템 기록도 없음
+			"insert into transaction (id, account_id, type, amount, balance_after) values (100000001, -1, 'DEPOSIT', 0, 0) | `fk_transaction_account` | R-10 -1, R-17 -1",
+			"update transaction set counterparty_account_id = -1 where account_id = {friend} and type = 'TRANSFER_IN' | `fk_transaction_counterparty` | R-10 friend, R-16 friend",
+			"update transaction set order_id = -1 where order_id = {buy} and type = 'FEE' | `fk_transaction_order` | R-10 main, R-13 main",
+			"update transaction set stock_transfer_id = -1 where stock_transfer_id = {paidTransfer} | `fk_transaction_stock_transfer` | R-10 main, R-14 main",
+			// 보유 내역과 이체 줄은 계좌·종목·상대가 바뀌면 보유 수량과 이체 쌍도 어긋남
+			"update stock_balance set account_id = -1 where account_id = {sub} | `fk_stock_balance_account` | R-10 -1, R-6 sub, R-6 -1",
+			"update stock_balance set stock_id = -1 where account_id = {sub} | `fk_stock_balance_stock` | R-10 sub, R-6 sub",
+			"update trading set account_id = -1 where id = {cancelled} | `fk_trading_account` | R-10 -1",
+			"update trading set stock_id = -1 where id = {cancelled} | `fk_trading_stock` | R-10 main",
+			"update trading set stock_transfer_id = -1 where account_id = {sub} | `fk_trading_stock_transfer` | R-10 sub, R-14 sub, R-14 main",
+			"update system_entry set transaction_id = -1 where transaction_id = {withdraw} | `fk_system_entry_transaction` | R-10 null, R-17 null, R-17 main",
+			"update system_entry set system_account = 'NOPE' where transaction_id = {withdraw} | 'chk_system_entry_account' | R-10 main, R-17 main",
+			"update trading set price = filled_price - 1 where id = {buy} | - | R-11 main",
+			"update trading set price = filled_price + 1 where id = {sell} | - | R-11 main",
+			"update trading set filled_price = 500 where id = {pendingBuy} | 'chk_trading_fill' | R-11 main",
+			"update trading set trade_at = null where id = {buy} | 'chk_trading_fill' | R-11 main",
+			"update trading set status = 'PENDING', filled_price = null, trade_at = null where account_id = {sub} | - | R-11 sub",
+			"update trading set quantity = 0 where id = {cancelled} | - | R-11 main",
+			"update trading set price = 0 where id = {cancelled} | - | R-11 main",
+			"update trading set filled_price = 0 where id = {buy} | - | R-11 main, R-13 main",
+			// 보유 내역의 수량을 고치면 체결·미체결 주문과의 비교도 어긋남
+			"update stock_balance set quantity = 0 where account_id = {sub} | 'chk_stock_balance_quantity' | R-12 sub, R-6 sub",
+			"update stock_balance set held_quantity = -1 where account_id = {sub} | 'chk_stock_balance_held' | R-12 sub, R-5 sub",
+			"update stock_balance set held_quantity = quantity + 1 where account_id = {sub} | 'chk_stock_balance_held_within_quantity' | R-12 sub, R-5 sub",
+			"update stock_balance set avg_price = -1 where account_id = {sub} | 'chk_stock_balance_avg_price' | R-12 sub",
+	})
+	void 가리키는_값과_주문_칸과_보유_내역_칸을_틀면_그_검사와_계좌만_나온다(String sql, String rejectedBy, String expected) {
+		assertReported(sql, rejectedBy, expected);
+	}
+
 	private void assertReported(String sql, String rejectedBy, String expected) {
 		String rejection = transactionTemplate.execute(status -> {
 			status.setRollbackOnly();
