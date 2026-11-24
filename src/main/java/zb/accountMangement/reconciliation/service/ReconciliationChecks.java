@@ -86,6 +86,68 @@ final class ReconciliationChecks {
 					             CAST(LAG(balance_after, 1, 0) OVER (PARTITION BY account_id ORDER BY id) AS DECIMAL(38, 0)) AS previous
 					      FROM transaction) t
 					WHERE balance_after <> previous + amount
+					"""),
+			// 다른 테이블을 가리키는 값이 실제로 있는 행을 가리킴
+			new ReconciliationCheck("R-10", """
+					SELECT r.id AS account_id, 1 AS expected, 0 AS actual
+					FROM account r WHERE NOT EXISTS (SELECT 1 FROM member x WHERE x.id = r.member_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM transaction r
+					WHERE NOT EXISTS (SELECT 1 FROM account x WHERE x.id = r.account_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM transaction r
+					WHERE r.counterparty_account_id IS NOT NULL
+					  AND NOT EXISTS (SELECT 1 FROM account x WHERE x.id = r.counterparty_account_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM transaction r
+					WHERE r.order_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM trading x WHERE x.id = r.order_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM transaction r
+					WHERE r.stock_transfer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM trading x WHERE x.id = r.stock_transfer_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM stock_balance r
+					WHERE NOT EXISTS (SELECT 1 FROM account x WHERE x.id = r.account_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM stock_balance r
+					WHERE NOT EXISTS (SELECT 1 FROM stock x WHERE x.id = r.stock_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM trading r
+					WHERE NOT EXISTS (SELECT 1 FROM account x WHERE x.id = r.account_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM trading r
+					WHERE NOT EXISTS (SELECT 1 FROM stock x WHERE x.id = r.stock_id)
+					UNION ALL
+					SELECT r.account_id, 1, 0 FROM trading r
+					WHERE r.stock_transfer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM trading x WHERE x.id = r.stock_transfer_id)
+					UNION ALL
+					SELECT t.account_id, 1, 0 FROM system_entry r LEFT JOIN transaction t ON t.id = r.transaction_id
+					WHERE t.id IS NULL OR NOT EXISTS (SELECT 1 FROM system_account x WHERE x.code = r.system_account)
+					"""),
+			// 체결된 주문만 체결가와 체결 시각이 있고, 체결가가 주문가보다 불리하지 않으며, 이체는 항상 체결이고, 수량과 가격이 양수
+			new ReconciliationCheck("R-11", """
+					SELECT account_id, expected, actual
+					FROM (SELECT account_id, CASE WHEN status = 'FILLED' THEN 2 ELSE 0 END AS expected,
+					             CASE WHEN filled_price IS NULL THEN 0 ELSE 1 END + CASE WHEN trade_at IS NULL THEN 0 ELSE 1 END AS actual
+					      FROM trading) f
+					WHERE actual <> expected
+					UNION ALL
+					SELECT account_id, price, filled_price FROM trading
+					WHERE (type = 'BUY' AND filled_price > price) OR (type = 'SELL' AND filled_price < price)
+					UNION ALL
+					SELECT account_id, 1, 0 FROM trading WHERE type = 'TRANSFER' AND status <> 'FILLED'
+					UNION ALL
+					SELECT account_id, 1, LEAST(quantity, price, COALESCE(filled_price, price)) FROM trading
+					WHERE type IN ('BUY', 'SELL') AND LEAST(quantity, price, COALESCE(filled_price, price)) <= 0
+					"""),
+			// 보유 수량 > 0, 0 <= 묶인 수량 <= 보유 수량, 평균단가 >= 0
+			new ReconciliationCheck("R-12", """
+					SELECT account_id, 1 AS expected, quantity AS actual FROM stock_balance WHERE quantity <= 0
+					UNION ALL
+					SELECT account_id, 0, held_quantity FROM stock_balance WHERE held_quantity < 0
+					UNION ALL
+					SELECT account_id, quantity, held_quantity FROM stock_balance WHERE held_quantity > quantity
+					UNION ALL
+					SELECT account_id, 0, avg_price FROM stock_balance WHERE avg_price < 0
 					""")
 	);
 
