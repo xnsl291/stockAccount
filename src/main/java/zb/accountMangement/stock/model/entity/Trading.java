@@ -45,6 +45,8 @@ public class Trading {
 
   private Long stockTransferId; // 주식 이체 두 줄을 잇는 번호. 보낸 쪽 이체 기록의 ID
 
+  private Long marketPrice; // 이체할 때의 시세. 주문은 null, 시세를 남기기 전의 이체는 0
+
   /**
    * 지정가 주문이 이 시세에서 체결되는지 - 매수는 시세가 주문가 이하, 매도는 주문가 이상일 때
    */

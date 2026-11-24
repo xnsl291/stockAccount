@@ -178,6 +178,7 @@ class DatabaseConstraintTest extends ApiTest {
 			"update account set balance = 0, held_amount = 0 where id = :account",
 			"update stock_balance set held_quantity = quantity, avg_price = 0 where account_id = :account",
 			"update trading set status = 'CANCELLED' where id = :order",
+			"update trading set market_price = 0 where id = :transfer",
 	})
 	void 한도에_걸친_값은_들어간다(String sql) {
 		assertThat(execute(sql)).isEqualTo(1);
@@ -193,8 +194,9 @@ class DatabaseConstraintTest extends ApiTest {
 	}
 
 	private long insertTrading(String type, String status, Long filledPrice, String tradeAt) {
-		jdbcTemplate.update("insert into trading (account_id, stock_id, type, status, price, quantity, filled_price, trade_at)"
-				+ " values (?, ?, ?, ?, 1000, ?, ?, ?)", accountId, stockId, type, status, "TRANSFER".equals(type) ? -1 : 1, filledPrice, tradeAt);
+		jdbcTemplate.update("insert into trading (account_id, stock_id, type, status, price, quantity, filled_price, trade_at, market_price)"
+				+ " values (?, ?, ?, ?, 1000, ?, ?, ?, ?)", accountId, stockId, type, status, "TRANSFER".equals(type) ? -1 : 1, filledPrice, tradeAt,
+				"TRANSFER".equals(type) ? 1_000L : null);
 		return jdbcTemplate.queryForObject("select last_insert_id()", Long.class);
 	}
 

@@ -69,6 +69,7 @@ class LedgerCauseTest extends ApiTest {
 		Account other = saveAccount(saveMember());
 		Stock stock = saveStock(1_000);
 		order("buy", member, account, stock, 1_000, "FILLED");
+		updatePrice(stock, 1_300);
 
 		postJson("/api/stocks/transfer", member, Map.of("senderAccountId", account.getId(), "receiverAccountId", other.getId(),
 				"stockId", stock.getId(), "quantity", 4, "accountPassword", ACCOUNT_PASSWORD)).andExpect(status().isOk());
@@ -78,6 +79,9 @@ class LedgerCauseTest extends ApiTest {
 		assertThat(jdbcTemplate.queryForList(
 				"select quantity from trading where stock_transfer_id = ? order by id", Integer.class, sentId))
 				.containsExactly(-4, 4);
+		assertThat(jdbcTemplate.queryForList(
+				"select market_price from trading where stock_transfer_id = ? order by id", Long.class, sentId))
+				.containsExactly(1_300L, 1_300L);
 		assertThat(ledgerOf(account)).last().isEqualTo("FEE - " + sentId + " - -");
 	}
 
