@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.model.ReconciliationCheck;
+import zb.accountMangement.reconciliation.model.Subject;
 
 /**
  * 장부가 맞는지 검사함. 값을 고치지 않고, SQL이 실패하면 "불일치 없음"과 섞이지 않게 예외를 그대로 올림
@@ -27,6 +28,7 @@ public class ReconciliationService {
 
 	private List<Mismatch> run(ReconciliationCheck check) {
 		return jdbcTemplate.query(check.sql(), (rs, rowNum) -> new Mismatch(check.id(),
-				rs.getObject("account_id", Long.class), rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
+				rs.getObject("account_id", Long.class), new Subject(Subject.Kind.NONE, null), "",
+				rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
 	}
 }
