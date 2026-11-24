@@ -4,6 +4,9 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.model.ReconciliationCheck;
 
@@ -15,6 +18,9 @@ import zb.accountMangement.reconciliation.model.ReconciliationCheck;
 public class ReconciliationService {
 	private final JdbcTemplate jdbcTemplate;
 
+	// 검사마다 다른 시점을 읽으면 도중에 커밋된 거래 때문에 멀쩡한 장부가 어긋나 보임.
+	// 부르는 쪽 트랜잭션에 끼면 그쪽 격리 수준과 이미 고정된 옛 스냅샷을 쓰게 되어 항상 새로 엶
+	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ, propagation = Propagation.REQUIRES_NEW)
 	public List<Mismatch> findMismatches() {
 		return ReconciliationChecks.ALL.stream().flatMap(check -> run(check).stream()).toList();
 	}
