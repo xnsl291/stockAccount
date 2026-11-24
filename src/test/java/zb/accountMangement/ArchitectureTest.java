@@ -25,7 +25,7 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
 /**
  * 모듈(최상위 패키지) 사이에 누가 누구를 import해도 되는지 고정하는 테스트.
- * 지금 있는 모듈(auth, account, member, stock, idempotency, common)에만 규칙을 걸고, 새 모듈이 생기면 그때 규칙을 더함.
+ * 지금 있는 모듈(auth, reconciliation, account, member, stock, idempotency, common)에만 규칙을 걸고, 새 모듈이 생기면 그때 규칙을 더함.
  * 없는 패키지에 규칙을 걸면 검사할 클래스가 없어 항상 통과하므로 미리 넣지 않음
  */
 class ArchitectureTest {
@@ -48,6 +48,7 @@ class ArchitectureTest {
 		layeredArchitecture()
 				.consideringOnlyDependenciesInLayers()
 				.layer("auth").definedBy(BASE + ".auth..")
+				.layer("reconciliation").definedBy(BASE + ".reconciliation..")
 				.layer("stock").definedBy(BASE + ".stock..")
 				.layer("account").definedBy(BASE + ".account..")
 				.layer("member").definedBy(BASE + ".member..")
@@ -56,6 +57,9 @@ class ArchitectureTest {
 				// auth는 가입·탈퇴·로그인 순서를 짜는 맨 위 모듈이라 다른 모듈의 부품이 되지 않음
 				.whereLayer("auth").mayNotBeAccessedByAnyLayer()
 				.whereLayer("auth").mayOnlyAccessLayers("account", "member", "common")
+				// 대사는 다른 모듈의 계산을 믿지 않고 SQL로만 읽음. 엔티티·저장소·서비스를 부르지 않고 아무도 대사를 부르지 않음
+				.whereLayer("reconciliation").mayNotBeAccessedByAnyLayer()
+				.whereLayer("reconciliation").mayOnlyAccessLayers("common")
 				.whereLayer("stock").mayOnlyAccessLayers("account", "idempotency", "common")
 				.whereLayer("account").mayOnlyAccessLayers("member", "idempotency", "common")
 				.whereLayer("member").mayOnlyAccessLayers("common")
@@ -68,7 +72,7 @@ class ArchitectureTest {
 	}
 
 	// 테이블의 주인 모듈만 그 저장소를 씀.
-	// member·idempotency·common은 계층 규칙이 다른 기능 모듈 접근을 아예 막아 여기서 따로 보지 않음
+	// member·idempotency·common·reconciliation은 계층 규칙이 다른 기능 모듈 접근을 아예 막아 여기서 따로 보지 않음
 	@ParameterizedTest
 	@ValueSource(strings = {"auth", "account", "stock"})
 	void 다른_모듈의_저장소를_쓰지_않는다(String module) {
