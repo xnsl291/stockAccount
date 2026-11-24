@@ -169,6 +169,52 @@ class ReconciliationTest extends ApiTest {
 		assertReported(sql, rejectedBy, expected);
 	}
 
+	@ParameterizedTest
+	@CsvSource(delimiter = '|', quoteCharacter = '~', value = {
+			"update transaction set order_id = {cheapBuy} where order_id = {buy} and type = 'FEE' | - | R-13 main",
+			"update transaction set order_id = {friendBuy} where order_id = {buy} and type = 'STOCK_BUY' | - | R-13 main",
+			// 기록을 다른 계좌로 옮기면 두 계좌의 합계와 이어짐도 어긋남
+			"update transaction set account_id = {friend} where order_id = {buy} and type = 'STOCK_BUY' | - | R-13 main, R-13 friend, R-1 main, R-9 main, R-1 friend, R-9 friend",
+			"update transaction set order_id = {cancelled} where order_id = {buy} | - | R-13 main",
+			"update trading set filled_price = filled_price - 1 where id = {buy} | - | R-13 main",
+			"update transaction set type = 'STOCK_SELL' where order_id = {buy} and type = 'STOCK_BUY' | `fk_system_entry_transaction` | R-13 main",
+			// 시스템 기록 없이 거래 줄만 하나 더 넣어, 금액이 0이라도 줄 수로 잡는지 봄
+			"insert into transaction (id, account_id, type, amount, balance_after, order_id) values (100000001, {main}, 'FEE', 0, {mainBalance}, {cheapBuy}) | - | R-13 main, R-17 main",
+			"update trading set stock_transfer_id = null where id = {paidTransfer} | - | R-14 main, R-14 friend",
+			"update trading set quantity = quantity + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend, R-6 friend",
+			"update trading set stock_id = {cheapStock} where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend, R-6 friend",
+			"update trading set price = price + 1, filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend",
+			"update trading set filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 friend",
+			"update trading set account_id = {main} where account_id = {sub} and type = 'TRANSFER' | - | R-14 main, R-6 main, R-6 sub",
+			"update trading set quantity = -quantity where stock_transfer_id = {freeTransfer} | - | R-14 main, R-14 sub, R-6 main, R-6 sub",
+			// 수수료 줄을 지우면 잔액 합계도 어긋남
+			"delete from system_entry where transaction_id = {transferFee}; delete from transaction where id = {transferFee} | - | R-14 main, R-1 main, R-2 main",
+			"update transaction set account_id = {friend} where id = {transferFee} | - | R-14 main, R-14 friend, R-1 main, R-2 main, R-1 friend, R-2 friend, R-9 friend",
+			"update transaction set amount = -amount where id = {transferFee} | `fk_system_entry_transaction` | R-14 main, R-1 main, R-9 main, R-17 main, R-18 null",
+			"insert into transaction (id, account_id, type, amount, balance_after, stock_transfer_id) values (100000001, {main}, 'FEE', -1, {mainBalance} - 1, {freeTransfer}) | - | R-14 main, R-1 main, R-2 main, R-17 main, R-18 null",
+			"delete from transaction where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-1 friend, R-9 friend, R-18 null",
+			"update transaction set cash_transfer_id = 'x' where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend",
+			"update transaction set amount = amount + 1 where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend, R-1 friend, R-9 friend, R-18 null",
+			"update transaction set counterparty_account_id = {cash} where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 friend",
+			"update transaction set amount = -amount where cash_transfer_id is not null | - | R-16 main, R-16 friend, R-1 main, R-9 main, R-1 friend, R-9 friend",
+			"update transaction set type = 'TRANSFER_OUT' where type = 'TRANSFER_IN' and account_id = {friend} | uk_transaction_cash_transfer | R-16 main, R-16 friend",
+			"delete from system_entry where transaction_id = {withdraw} | - | R-17 main, R-18 null",
+			"update system_entry set transaction_amount = transaction_amount + 1 where transaction_id = {withdraw} | `fk_system_entry_transaction` | R-17 main, R-18 null",
+			"update system_entry set system_account = 'FEE_INCOME' where transaction_id = {withdraw} | 'chk_system_entry_account' | R-17 main",
+			"insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at) values (100000001, {withdraw}, 'WITHDRAW', -10000, 'EXTERNAL_CASH', now()) | uk_system_entry_transaction | R-17 main, R-18 null",
+			"insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at) values (100000001, {withdraw}, 'WITHDRAW', 0, 'EXTERNAL_CASH', now()) | uk_system_entry_transaction | R-17 main",
+			"insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at)"
+					+ " select 100000001, id, type, amount, 'EXTERNAL_CASH', now() from transaction where type = 'TRANSFER_IN' and account_id = {friend} | 'chk_system_entry_account' | R-17 friend, R-18 null",
+			// 잔액과 시스템 기록까지 맞춰 넣은 반대 부호의 입금과 출금
+			"insert into transaction (id, account_id, type, amount, balance_after) values (100000001, {cash}, 'DEPOSIT', -5, 495); update account set balance = 495 where id = {cash};"
+					+ " insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at) values (100000001, 100000001, 'DEPOSIT', -5, 'EXTERNAL_CASH', now()) | - | R-17 cash",
+			"insert into transaction (id, account_id, type, amount, balance_after) values (100000001, {cash}, 'WITHDRAW', 5, 505); update account set balance = 505 where id = {cash};"
+					+ " insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at) values (100000001, 100000001, 'WITHDRAW', 5, 'EXTERNAL_CASH', now()) | - | R-17 cash",
+	})
+	void 짝이_되는_기록을_틀면_그_검사와_계좌만_나온다(String sql, String rejectedBy, String expected) {
+		assertReported(sql, rejectedBy, expected);
+	}
+
 	private void assertReported(String sql, String rejectedBy, String expected) {
 		String rejection = transactionTemplate.execute(status -> {
 			status.setRollbackOnly();
@@ -252,6 +298,8 @@ class ReconciliationTest extends ApiTest {
 
 		mockMvc.perform(as(member, delete("/api/accounts/" + closed.getId()))).andExpect(status().isOk());
 		mockMvc.perform(as(leftMember, delete("/api/auth/sign-out"))).andExpect(status().isOk());
+		others.put("transferFee", jdbcTemplate.queryForObject(
+				"select id from transaction where stock_transfer_id = ?", Long.class, others.get("paidTransfer")));
 		others.put("mainBalance", balanceOf(main));
 	}
 
