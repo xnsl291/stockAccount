@@ -177,7 +177,7 @@ final class ReconciliationChecks {
 					       CASE WHEN m.stock_id <> t.stock_id THEN t.stock_id WHEN m.price <> t.price THEN t.price
 					            WHEN t.filled_price <> t.price THEN t.filled_price ELSE t.quantity END AS actual
 					FROM trading t
-					LEFT JOIN trading m ON m.type = 'TRANSFER' AND m.stock_transfer_id = t.stock_transfer_id AND m.id <> t.id
+					LEFT JOIN trading m ON m.stock_transfer_id = t.stock_transfer_id AND m.id <> t.id
 					WHERE t.type = 'TRANSFER'
 					  AND (m.id IS NULL OR m.quantity <> -t.quantity OR m.stock_id <> t.stock_id OR m.price <> t.price
 					       OR t.filled_price <> t.price OR m.account_id = t.account_id
@@ -186,10 +186,10 @@ final class ReconciliationChecks {
 					SELECT q.account_id, SUM(q.should_be), SUM(q.recorded)
 					FROM (SELECT s.account_id, s.id AS stock_transfer_id, 1 AS should_be, 0 AS recorded
 					      FROM trading s
-					      JOIN trading r ON r.type = 'TRANSFER' AND r.stock_transfer_id = s.id AND r.id <> s.id
+					      JOIN trading r ON r.stock_transfer_id = s.id AND r.id <> s.id
 					      JOIN account sa ON sa.id = s.account_id
 					      JOIN account ra ON ra.id = r.account_id
-					      WHERE s.type = 'TRANSFER' AND sa.member_id <> ra.member_id
+					      WHERE sa.member_id <> ra.member_id
 					      UNION ALL
 					      SELECT account_id, stock_transfer_id, 0, 1 FROM transaction WHERE stock_transfer_id IS NOT NULL) q
 					GROUP BY q.account_id, q.stock_transfer_id
@@ -219,11 +219,9 @@ final class ReconciliationChecks {
 					             CASE WHEN type IN ('DEPOSIT', 'WITHDRAW') THEN 'EXTERNAL_CASH'
 					                  WHEN type IN ('STOCK_BUY', 'STOCK_SELL') THEN 'TRADE_COUNTERPARTY' ELSE 'FEE_INCOME' END AS code
 					      FROM transaction) t
-					LEFT JOIN (SELECT transaction_id, COUNT(*) AS line_count, SUM(amount) AS total,
-					                  MIN(system_account) AS min_code, MAX(system_account) AS max_code
+					LEFT JOIN (SELECT transaction_id, COUNT(*) AS line_count, SUM(amount) AS total, MIN(system_account) AS code
 					           FROM system_entry GROUP BY transaction_id) e ON e.transaction_id = t.id
-					WHERE COALESCE(e.total, 0) <> t.should_be OR COALESCE(e.line_count, 0) <> t.line_count
-					   OR (t.line_count = 1 AND (e.min_code <> t.code OR e.max_code <> t.code))
+					WHERE COALESCE(e.total, 0) <> t.should_be OR COALESCE(e.line_count, 0) <> t.line_count OR e.code <> t.code
 					UNION ALL
 					SELECT NULL, 0, e.amount FROM system_entry e
 					WHERE NOT EXISTS (SELECT 1 FROM transaction t WHERE t.id = e.transaction_id)
