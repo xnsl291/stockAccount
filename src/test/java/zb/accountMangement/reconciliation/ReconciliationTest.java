@@ -197,6 +197,10 @@ class ReconciliationTest extends ApiTest {
 			"delete from system_entry where transaction_id = {transferFee}; delete from transaction where id = {transferFee} | - | R-14 main, R-1 main, R-2 main",
 			"update transaction set account_id = {friend} where id = {transferFee} | - | R-14 main, R-14 friend, R-1 main, R-2 main, R-1 friend, R-2 friend, R-9 friend",
 			"update transaction set amount = -amount where id = {transferFee} | `fk_system_entry_transaction` | R-14 main, R-1 main, R-9 main, R-17 main, R-18 null",
+			// 잔액과 시스템 기록까지 맞춰 놓은 1원 많은 수수료
+			"delete from system_entry where transaction_id = {transferFee}; update transaction set amount = amount - 1, balance_after = balance_after - 1 where id = {transferFee};"
+					+ " update account set balance = balance - 1 where id = {main}; insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at)"
+					+ " values (100000001, {transferFee}, 'FEE', -121, 'FEE_INCOME', now()) | - | R-14 main",
 			"insert into transaction (id, account_id, type, amount, balance_after, stock_transfer_id) values (100000001, {main}, 'FEE', -1, {mainBalance} - 1, {freeTransfer}) | - | R-14 main, R-1 main, R-2 main, R-17 main, R-18 null",
 			"delete from transaction where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-1 friend, R-9 friend, R-18 null",
 			"update transaction set cash_transfer_id = 'x' where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend",
