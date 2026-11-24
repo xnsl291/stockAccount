@@ -28,7 +28,8 @@ public class ReconciliationService {
 
 	private List<Mismatch> run(ReconciliationCheck check) {
 		return jdbcTemplate.query(check.sql(), (rs, rowNum) -> new Mismatch(check.id(),
-				rs.getObject("account_id", Long.class), new Subject(Subject.Kind.NONE, null), "",
+				rs.getObject("account_id", Long.class),
+				new Subject(Subject.Kind.valueOf(rs.getString("subject_kind")), rs.getObject("subject_id", Long.class)), rs.getString("field"),
 				rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
 	}
 }

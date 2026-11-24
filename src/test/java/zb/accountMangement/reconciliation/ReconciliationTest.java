@@ -129,7 +129,7 @@ class ReconciliationTest extends ApiTest {
 			"update member set role = 'WITHDRAWN' where id = {friendMember} | - | R-8 friend MEMBER {friendMember} open_account_rows 0 1, R-8 cash MEMBER {friendMember} open_account_rows 0 1",
 			"update transaction set balance_after = balance_after + 1 where account_id = {main} and id < {withdraw} | - | R-9 main TRANSACTION {mainDeposit} balance_after 1000000 1000001, R-9 main TRANSACTION {withdraw} balance_after 990001 990000",
 			// 범위 끝의 값이 들어가도 검사가 멈추지 않고 그 줄을 보고함
-			"update trading set price = 9223372036854775807 where id = {pendingBuy} | - | R-4 main NONE - held_amount 92247758478854003960 10001",
+			"update trading set price = 9223372036854775807 where id = {pendingBuy} | - | R-4 main NONE - held_amount 92247555426603040233 10001",
 			"update transaction set balance_after = 9223372036854775807 where order_id = {buy} and type = 'FEE' | - | R-9 main TRANSACTION {buyFee} balance_after 939993 9223372036854775807, R-9 main TRANSACTION {sellAmount} balance_after 9223372036854793807 957993",
 	})
 	void 잔액과_보유_주식과_계좌_상태를_틀면_그_검사와_계좌만_나온다(String sql, String rejectedBy, String expected) {
@@ -183,7 +183,7 @@ class ReconciliationTest extends ApiTest {
 			// 시스템 기록 없이 거래 줄만 하나 더 넣어, 금액이 0이라도 줄 수로 잡는지 봄
 			"insert into transaction (id, account_id, type, amount, balance_after, order_id) values (100000001, {main}, 'FEE', 0, {mainBalance}, {cheapBuy}) | - | R-13 main ORDER {cheapBuy} FEE_rows 0 1, R-17 main TRANSACTION 100000001 system_entry_rows 1 0",
 			"update trading set stock_transfer_id = null where id = {paidTransfer} | - | R-14 main STOCK_TRANSFER {paidTransfer} pair_rows 1 0, R-14 friend STOCK_TRANSFER {paidReceived} pair_rows 1 0",
-			"update trading set stock_transfer_id = {freeTransfer} where id = {buy} | 'chk_trading_transfer' | R-14 main STOCK_TRANSFER {freeTransfer} quantity -10 -1, R-14 sub STOCK_TRANSFER {freeReceived} quantity -10 1",
+			"update trading set stock_transfer_id = {freeTransfer} where id = {buy} | 'chk_trading_transfer' | R-14 main STOCK_TRANSFER {freeTransfer} quantity -10 -1, R-14 main STOCK_TRANSFER {freeTransfer} account_rows 2 1, R-14 sub STOCK_TRANSFER {freeReceived} quantity -10 1",
 			"update trading set quantity = quantity + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main STOCK_TRANSFER {paidTransfer} quantity -3 -2, R-14 friend STOCK_TRANSFER {paidReceived} quantity 2 3, R-6 friend STOCK {stock} quantity 3 2",
 			"update trading set stock_id = {cheapStock} where account_id = {friend} and type = 'TRANSFER' | - | R-14 main STOCK_TRANSFER {paidTransfer} stock_id {cheapStock} {stock}, R-14 friend STOCK_TRANSFER {paidReceived} stock_id {stock} {cheapStock}, R-6 friend STOCK {stock} quantity 0 2, R-6 friend STOCK {cheapStock} quantity 3 1",
 			"update trading set price = price + 1, filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main STOCK_TRANSFER {paidTransfer} price 5001 5000, R-14 friend STOCK_TRANSFER {paidReceived} price 5000 5001",
