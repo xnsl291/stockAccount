@@ -104,6 +104,13 @@ class ReconciliationTest extends ApiTest {
 				new Mismatch("R-2", accounts.get("cash"), BigDecimal.valueOf(500), BigDecimal.valueOf(1500)));
 	}
 
+	@Test
+	void 시세를_남기기_전의_이체는_수수료_금액을_보지_않는다() {
+		copy.update("update trading set market_price = 0 where stock_transfer_id = ?", others.get("paidTransfer"));
+
+		assertThat(mismatchesInCopy()).isEmpty();
+	}
+
 	// 칸 순서: 값을 트는 SQL | 실제 DB에서 거절하는 제약(받아 주면 -) | 보고해야 하는 검사와 계좌 전부
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', quoteCharacter = '~', value = {
@@ -191,6 +198,9 @@ class ReconciliationTest extends ApiTest {
 			"update trading set stock_id = {cheapStock} where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend, R-6 friend",
 			"update trading set price = price + 1, filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend",
 			"update trading set filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 friend",
+			"update trading set market_price = market_price + 100 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend",
+			"update trading set market_price = market_price + 100 where stock_transfer_id = {paidTransfer} | - | R-14 main",
+			"update trading set market_price = null where stock_transfer_id = {freeTransfer} | 'chk_trading_market_price' | R-14 main, R-14 sub",
 			"update trading set account_id = {main} where account_id = {sub} and type = 'TRANSFER' | - | R-14 main, R-6 main, R-6 sub",
 			"update trading set quantity = -quantity where stock_transfer_id = {freeTransfer} | - | R-14 main, R-14 sub, R-6 main, R-6 sub",
 			// 수수료 줄을 지우면 잔액 합계도 어긋남
@@ -202,6 +212,8 @@ class ReconciliationTest extends ApiTest {
 					+ " update account set balance = balance - 1 where id = {main}; insert into system_entry (id, transaction_id, transaction_type, transaction_amount, system_account, created_at)"
 					+ " values (100000001, {transferFee}, 'FEE', -121, 'FEE_INCOME', now()) | - | R-14 main",
 			"insert into transaction (id, account_id, type, amount, balance_after, stock_transfer_id) values (100000001, {main}, 'FEE', -1, {mainBalance} - 1, {freeTransfer}) | - | R-14 main, R-1 main, R-2 main, R-17 main, R-18 null",
+			"update trading set market_price = 0 where stock_transfer_id = {paidTransfer}; insert into transaction (id, account_id, type, amount, balance_after, stock_transfer_id)"
+					+ " values (100000001, {main}, 'FEE', 0, {mainBalance}, {paidTransfer}) | - | R-14 main, R-17 main",
 			"delete from transaction where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-1 friend, R-9 friend, R-18 null",
 			"update transaction set cash_transfer_id = 'x' where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend",
 			"update transaction set amount = amount + 1 where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend, R-1 friend, R-9 friend, R-18 null",

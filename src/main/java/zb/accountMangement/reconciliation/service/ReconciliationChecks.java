@@ -168,8 +168,8 @@ final class ReconciliationChecks {
 					GROUP BY q.account_id, q.order_id, q.type
 					HAVING SUM(q.should_be) <> SUM(q.recorded) OR SUM(q.line_count) <> 0
 					"""),
-			// 주식 이체는 보낸 줄과 받은 줄이 한 쌍이고 다른 회원이면 보낸 계좌에 수수료 한 줄.
-			// 이체 때의 시세를 남기지 않아 수수료는 금액이 아니라 줄 수와 부호만 봄
+			// 주식 이체는 보낸 줄과 받은 줄이 한 쌍이고, 다른 회원이면 보낸 계좌에 시세 기준 1%(원 미만 버림)의 수수료 한 줄. 0원이면 줄이 없음.
+			// 시세를 남기기 전의 이체(시세 0)는 금액을 다시 계산할 수 없어, 있는 수수료가 보낸 계좌의 음수 한 줄인지만 봄
 			new ReconciliationCheck("R-14", """
 					SELECT t.account_id,
 					       CASE WHEN m.stock_id <> t.stock_id THEN m.stock_id WHEN m.price <> t.price THEN m.price
@@ -180,22 +180,24 @@ final class ReconciliationChecks {
 					LEFT JOIN trading m ON m.stock_transfer_id = t.stock_transfer_id AND m.id <> t.id
 					WHERE t.type = 'TRANSFER'
 					  AND (m.id IS NULL OR m.quantity <> -t.quantity OR m.stock_id <> t.stock_id OR m.price <> t.price
-					       OR t.filled_price <> t.price OR m.account_id = t.account_id
+					       OR t.filled_price <> t.price OR t.market_price IS NULL OR m.market_price <> t.market_price OR m.account_id = t.account_id
 					       OR CASE WHEN t.id = t.stock_transfer_id THEN -t.quantity ELSE t.quantity END <= 0)
 					UNION ALL
 					SELECT q.account_id, SUM(q.should_be), SUM(q.recorded)
-					FROM (SELECT s.account_id, s.id AS stock_transfer_id, 1 AS should_be, 0 AS recorded
-					      FROM trading s
-					      JOIN trading r ON r.stock_transfer_id = s.id AND r.id <> s.id
-					      JOIN account sa ON sa.id = s.account_id
-					      JOIN account ra ON ra.id = r.account_id
-					      WHERE sa.member_id <> ra.member_id
+					FROM (SELECT account_id, stock_transfer_id, -fee AS should_be, 0 AS recorded, 1 AS line_count
+					      FROM (SELECT s.account_id, s.id AS stock_transfer_id,
+					                   CASE WHEN s.market_price = 0 THEN (SELECT -MIN(x.amount) FROM transaction x WHERE x.stock_transfer_id = s.id)
+					                        ELSE FLOOR(CAST(s.market_price AS DECIMAL(38, 0)) * -s.quantity * 0.01) END AS fee
+					            FROM trading s
+					            JOIN trading r ON r.stock_transfer_id = s.id AND r.id <> s.id
+					            JOIN account sa ON sa.id = s.account_id
+					            JOIN account ra ON ra.id = r.account_id
+					            WHERE sa.member_id <> ra.member_id) f
+					      WHERE fee > 0
 					      UNION ALL
-					      SELECT account_id, stock_transfer_id, 0, 1 FROM transaction WHERE stock_transfer_id IS NOT NULL) q
+					      SELECT account_id, stock_transfer_id, 0, amount, -1 FROM transaction WHERE stock_transfer_id IS NOT NULL) q
 					GROUP BY q.account_id, q.stock_transfer_id
-					HAVING SUM(q.should_be) <> SUM(q.recorded)
-					UNION ALL
-					SELECT account_id, -ABS(amount), amount FROM transaction WHERE stock_transfer_id IS NOT NULL AND amount >= 0
+					HAVING SUM(q.should_be) <> SUM(q.recorded) OR SUM(q.line_count) <> 0
 					"""),
 			// 송금은 보낸 줄(음수)과 받은 줄(양수)이 한 쌍이고 금액 합이 0이며 서로의 계좌를 상대로 가짐
 			new ReconciliationCheck("R-16", """
