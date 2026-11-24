@@ -148,6 +148,92 @@ final class ReconciliationChecks {
 					SELECT account_id, quantity, held_quantity FROM stock_balance WHERE held_quantity > quantity
 					UNION ALL
 					SELECT account_id, 0, avg_price FROM stock_balance WHERE avg_price < 0
+					"""),
+			// 체결된 주문마다 같은 계좌에 대금 한 줄과, 0원이 아니면 수수료 한 줄. 그 밖의 매매 기록은 없음
+			new ReconciliationCheck("R-13", """
+					SELECT q.account_id, SUM(q.should_be) AS expected, SUM(q.recorded) AS actual
+					FROM (SELECT account_id, id AS order_id, CASE WHEN type = 'BUY' THEN 'STOCK_BUY' ELSE 'STOCK_SELL' END AS type,
+					             CASE WHEN type = 'BUY' THEN -1 ELSE 1 END * CAST(filled_price AS DECIMAL(38, 0)) * quantity AS should_be,
+					             0 AS recorded, 1 AS line_count
+					      FROM trading WHERE status = 'FILLED' AND type IN ('BUY', 'SELL')
+					      UNION ALL
+					      SELECT account_id, order_id, 'FEE', -fee, 0, 1
+					      FROM (SELECT account_id, id AS order_id, FLOOR(CAST(filled_price AS DECIMAL(38, 0)) * quantity * 0.00015) AS fee
+					            FROM trading WHERE status = 'FILLED' AND type IN ('BUY', 'SELL')) f
+					      WHERE fee > 0
+					      UNION ALL
+					      SELECT account_id, order_id, type, 0, amount, -1
+					      FROM transaction
+					      WHERE type IN ('STOCK_BUY', 'STOCK_SELL') OR (type = 'FEE' AND stock_transfer_id IS NULL)) q
+					GROUP BY q.account_id, q.order_id, q.type
+					HAVING SUM(q.should_be) <> SUM(q.recorded) OR SUM(q.line_count) <> 0
+					"""),
+			// 주식 이체는 보낸 줄과 받은 줄이 한 쌍이고 다른 회원이면 보낸 계좌에 수수료 한 줄.
+			// 이체 때의 시세를 남기지 않아 수수료는 금액이 아니라 줄 수와 부호만 봄
+			new ReconciliationCheck("R-14", """
+					SELECT t.account_id,
+					       CASE WHEN m.stock_id <> t.stock_id THEN m.stock_id WHEN m.price <> t.price THEN m.price
+					            WHEN t.filled_price <> t.price THEN t.price ELSE COALESCE(-m.quantity, 0) END AS expected,
+					       CASE WHEN m.stock_id <> t.stock_id THEN t.stock_id WHEN m.price <> t.price THEN t.price
+					            WHEN t.filled_price <> t.price THEN t.filled_price ELSE t.quantity END AS actual
+					FROM trading t
+					LEFT JOIN trading m ON m.type = 'TRANSFER' AND m.stock_transfer_id = t.stock_transfer_id AND m.id <> t.id
+					WHERE t.type = 'TRANSFER'
+					  AND (m.id IS NULL OR m.quantity <> -t.quantity OR m.stock_id <> t.stock_id OR m.price <> t.price
+					       OR t.filled_price <> t.price OR m.account_id = t.account_id
+					       OR CASE WHEN t.id = t.stock_transfer_id THEN -t.quantity ELSE t.quantity END <= 0)
+					UNION ALL
+					SELECT q.account_id, SUM(q.should_be), SUM(q.recorded)
+					FROM (SELECT s.account_id, s.id AS stock_transfer_id, 1 AS should_be, 0 AS recorded
+					      FROM trading s
+					      JOIN trading r ON r.type = 'TRANSFER' AND r.stock_transfer_id = s.id AND r.id <> s.id
+					      JOIN account sa ON sa.id = s.account_id
+					      JOIN account ra ON ra.id = r.account_id
+					      WHERE s.type = 'TRANSFER' AND sa.member_id <> ra.member_id
+					      UNION ALL
+					      SELECT account_id, stock_transfer_id, 0, 1 FROM transaction WHERE stock_transfer_id IS NOT NULL) q
+					GROUP BY q.account_id, q.stock_transfer_id
+					HAVING SUM(q.should_be) <> SUM(q.recorded)
+					UNION ALL
+					SELECT account_id, -ABS(amount), amount FROM transaction WHERE stock_transfer_id IS NOT NULL AND amount >= 0
+					"""),
+			// 송금은 보낸 줄(음수)과 받은 줄(양수)이 한 쌍이고 금액 합이 0이며 서로의 계좌를 상대로 가짐
+			new ReconciliationCheck("R-16", """
+					SELECT t.account_id,
+					       CASE WHEN m.account_id <> t.counterparty_account_id THEN m.account_id ELSE COALESCE(-m.amount, 0) END AS expected,
+					       CASE WHEN m.account_id <> t.counterparty_account_id THEN t.counterparty_account_id ELSE t.amount END AS actual
+					FROM transaction t
+					LEFT JOIN transaction m ON m.cash_transfer_id = t.cash_transfer_id AND m.id <> t.id
+					WHERE t.type IN ('TRANSFER_OUT', 'TRANSFER_IN')
+					  AND (m.id IS NULL OR m.type = t.type OR m.amount <> -t.amount
+					       OR m.account_id <> COALESCE(t.counterparty_account_id, 0)
+					       OR CASE WHEN t.type = 'TRANSFER_OUT' THEN -t.amount ELSE t.amount END <= 0)
+					"""),
+			// 송금이 아닌 거래마다 반대 금액의 시스템 기록이 한 줄이고 계정이 종류와 맞음. 입금은 양수, 출금은 음수여야 반대 금액도 맞음
+			new ReconciliationCheck("R-17", """
+					SELECT t.account_id, t.should_be AS expected, COALESCE(e.total, 0) AS actual
+					FROM (SELECT id, account_id,
+					             CASE WHEN type IN ('TRANSFER_OUT', 'TRANSFER_IN') THEN 0 WHEN type = 'DEPOSIT' THEN -ABS(amount)
+					                  WHEN type = 'WITHDRAW' THEN ABS(amount) ELSE -amount END AS should_be,
+					             CASE WHEN type IN ('TRANSFER_OUT', 'TRANSFER_IN') THEN 0 ELSE 1 END AS line_count,
+					             CASE WHEN type IN ('DEPOSIT', 'WITHDRAW') THEN 'EXTERNAL_CASH'
+					                  WHEN type IN ('STOCK_BUY', 'STOCK_SELL') THEN 'TRADE_COUNTERPARTY' ELSE 'FEE_INCOME' END AS code
+					      FROM transaction) t
+					LEFT JOIN (SELECT transaction_id, COUNT(*) AS line_count, SUM(amount) AS total,
+					                  MIN(system_account) AS min_code, MAX(system_account) AS max_code
+					           FROM system_entry GROUP BY transaction_id) e ON e.transaction_id = t.id
+					WHERE COALESCE(e.total, 0) <> t.should_be OR COALESCE(e.line_count, 0) <> t.line_count
+					   OR (t.line_count = 1 AND (e.min_code <> t.code OR e.max_code <> t.code))
+					UNION ALL
+					SELECT NULL, 0, e.amount FROM system_entry e
+					WHERE NOT EXISTS (SELECT 1 FROM transaction t WHERE t.id = e.transaction_id)
+					"""),
+			// 회원 거래 기록과 시스템 기록을 모두 더하면 0
+			new ReconciliationCheck("R-18", """
+					SELECT NULL AS account_id, 0 AS expected, total AS actual
+					FROM (SELECT SUM(amount) AS total
+					      FROM (SELECT amount FROM transaction UNION ALL SELECT amount FROM system_entry) a) s
+					WHERE total <> 0
 					""")
 	);
 
