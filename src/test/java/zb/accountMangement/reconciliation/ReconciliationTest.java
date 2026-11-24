@@ -117,6 +117,7 @@ class ReconciliationTest extends ApiTest {
 			"update trading set status = 'CANCELLED' where id = {pendingBuy} | - | R-4 main",
 			"update stock_balance set held_quantity = held_quantity + 1 where account_id = {main} and stock_id = {stock} | - | R-5 main",
 			"update trading set account_id = {friend} where id = {pendingSell} | - | R-5 main, R-5 friend",
+			"update trading set stock_id = {cheapStock} where id = {pendingSell} | - | R-5 main",
 			"update stock_balance set quantity = quantity + 1 where account_id = {main} and stock_id = {stock} | - | R-6 main",
 			"delete from stock_balance where account_id = {sub} | - | R-6 sub",
 			"update stock_balance set stock_id = {cheapStock} where account_id = {sub} | - | R-6 sub",
@@ -130,6 +131,9 @@ class ReconciliationTest extends ApiTest {
 			"update member set role = 'WITHDRAWN' where id = {friendMember} | - | R-8 friend, R-8 cash",
 			"update transaction set balance_after = balance_after + 1 where id = {withdraw} | - | R-9 main",
 			"update transaction set balance_after = balance_after + 1 where account_id = {main} and id < {withdraw} | - | R-9 main",
+			// 범위 끝의 값이 들어가도 검사가 멈추지 않고 그 줄을 보고함
+			"update trading set price = 9223372036854775807 where id = {pendingBuy} | - | R-4 main",
+			"update transaction set balance_after = 9223372036854775807 where order_id = {buy} and type = 'FEE' | - | R-9 main",
 	})
 	void 잔액과_보유_주식과_계좌_상태를_틀면_그_검사와_계좌만_나온다(String sql, String rejectedBy, String expected) {
 		assertReported(sql, rejectedBy, expected);
@@ -159,6 +163,7 @@ class ReconciliationTest extends ApiTest {
 			"update trading set quantity = 0 where id = {cancelled} | - | R-11 main",
 			"update trading set price = 0 where id = {cancelled} | - | R-11 main",
 			"update trading set filled_price = 0 where id = {buy} | - | R-11 main, R-13 main",
+			"update trading set filled_price = 9223372036854775807 where id = {buy} | - | R-11 main, R-13 main",
 			// 보유 내역의 수량을 고치면 체결·미체결 주문과의 비교도 어긋남
 			"update stock_balance set quantity = 0 where account_id = {sub} | 'chk_stock_balance_quantity' | R-12 sub, R-6 sub",
 			"update stock_balance set held_quantity = -1 where account_id = {sub} | 'chk_stock_balance_held' | R-12 sub, R-5 sub",
@@ -181,6 +186,7 @@ class ReconciliationTest extends ApiTest {
 			// 시스템 기록 없이 거래 줄만 하나 더 넣어, 금액이 0이라도 줄 수로 잡는지 봄
 			"insert into transaction (id, account_id, type, amount, balance_after, order_id) values (100000001, {main}, 'FEE', 0, {mainBalance}, {cheapBuy}) | - | R-13 main, R-17 main",
 			"update trading set stock_transfer_id = null where id = {paidTransfer} | - | R-14 main, R-14 friend",
+			"update trading set stock_transfer_id = {freeTransfer} where id = {buy} | 'chk_trading_transfer' | R-14 main, R-14 sub",
 			"update trading set quantity = quantity + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend, R-6 friend",
 			"update trading set stock_id = {cheapStock} where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend, R-6 friend",
 			"update trading set price = price + 1, filled_price = filled_price + 1 where account_id = {friend} and type = 'TRANSFER' | - | R-14 main, R-14 friend",
@@ -195,6 +201,7 @@ class ReconciliationTest extends ApiTest {
 			"delete from transaction where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-1 friend, R-9 friend, R-18 null",
 			"update transaction set cash_transfer_id = 'x' where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend",
 			"update transaction set amount = amount + 1 where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 main, R-16 friend, R-1 friend, R-9 friend, R-18 null",
+			"update transaction set counterparty_account_id = null where account_id = {friend} and type = 'TRANSFER_IN' | 'chk_transaction_cause' | R-16 friend",
 			"update transaction set counterparty_account_id = {cash} where account_id = {friend} and type = 'TRANSFER_IN' | - | R-16 friend",
 			"update transaction set amount = -amount where cash_transfer_id is not null | - | R-16 main, R-16 friend, R-1 main, R-9 main, R-1 friend, R-9 friend",
 			"update transaction set type = 'TRANSFER_OUT' where type = 'TRANSFER_IN' and account_id = {friend} | uk_transaction_cash_transfer | R-16 main, R-16 friend",
@@ -266,7 +273,7 @@ class ReconciliationTest extends ApiTest {
 		Member leftMember = saveMember();
 		Account main = saveAccount(member, 1_000_000);
 		Account sub = saveAccount(member);
-		Account closed = saveAccount(member);
+		Account closed = saveAccount(member, 2_000);
 		Account friend = saveAccount(friendMember);
 		Account cash = saveAccount(friendMember, 500);
 		Account left = saveAccount(leftMember);
@@ -276,8 +283,7 @@ class ReconciliationTest extends ApiTest {
 				"friend", friend.getId(), "cash", cash.getId(), "left", left.getId()));
 		others.putAll(Map.of("friendMember", friendMember.getId(), "stock", stock.getId(), "cheapStock", cheapStock.getId()));
 
-		postJson("/api/transactions/withdrawal", member,
-				Map.of("accountId", main.getId(), "amount", 10_000, "accountPassword", ACCOUNT_PASSWORD)).andExpect(status().isOk());
+		withdraw(member, main, 10_000);
 		others.put("withdraw", jdbcTemplate.queryForObject("select max(id) from transaction", Long.class));
 		others.put("buy", order("buy", member, main, stock, 5_000, 10));
 		others.put("sell", order("sell", member, main, stock, 6_000, 3));
@@ -287,8 +293,7 @@ class ReconciliationTest extends ApiTest {
 		others.put("cheapBuy", order("buy", member, main, cheapStock, 100, 1));
 		others.put("pendingBuy", order("buy", member, main, stock, 1_000, 10));
 		others.put("pendingSell", order("sell", member, main, stock, 9_000, 2));
-		others.put("cancelled", order("buy", member, main, stock, 1_000, 1));
-		mockMvc.perform(as(member, delete("/api/stocks/" + main.getId() + "/orders/" + others.get("cancelled")))).andExpect(status().isOk());
+		others.put("cancelled", cancelledOrder(member, main, stock));
 
 		postJson("/api/transactions/" + main.getId() + "/transfer/" + friend.getId(), member,
 				Map.of("amount", 3_000, "accountPassword", ACCOUNT_PASSWORD)).andExpect(status().isOk());
@@ -296,6 +301,9 @@ class ReconciliationTest extends ApiTest {
 		others.put("freeTransfer", transferStock(member, main, sub, stock, 1));
 		others.put("paidTransfer", transferStock(member, main, friend, stock, 2));
 
+		// 주문했다 취소한 이력이 남은 채 해지한 계좌
+		cancelledOrder(member, closed, stock);
+		withdraw(member, closed, 2_000);
 		mockMvc.perform(as(member, delete("/api/accounts/" + closed.getId()))).andExpect(status().isOk());
 		mockMvc.perform(as(leftMember, delete("/api/auth/sign-out"))).andExpect(status().isOk());
 		others.put("transferFee", jdbcTemplate.queryForObject(
@@ -308,6 +316,17 @@ class ReconciliationTest extends ApiTest {
 				"price", price, "quantity", quantity, "accountPassword", ACCOUNT_PASSWORD))
 				.andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
 		return objectMapper.readTree(body).get("id").asLong();
+	}
+
+	private long cancelledOrder(Member member, Account account, Stock stock) throws Exception {
+		long orderId = order("buy", member, account, stock, 1_000, 1);
+		mockMvc.perform(as(member, delete("/api/stocks/" + account.getId() + "/orders/" + orderId))).andExpect(status().isOk());
+		return orderId;
+	}
+
+	private void withdraw(Member member, Account account, long amount) throws Exception {
+		postJson("/api/transactions/withdrawal", member,
+				Map.of("accountId", account.getId(), "amount", amount, "accountPassword", ACCOUNT_PASSWORD)).andExpect(status().isOk());
 	}
 
 	// 보낸 쪽 이체 기록의 ID
