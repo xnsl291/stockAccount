@@ -146,13 +146,14 @@ public class StockService {
             throw new CustomException(ErrorCode.INSUFFICIENT_STOCK);
 
         long avgPrice = senderStockBalance.getAvgPrice();
+        long marketPrice = stock.getCurrentPrice();
         // 수수료 기록이 이 줄을 가리키므로 먼저 저장함. 묶음 번호는 저장해야 정해지는 자기 ID라 뒤에 채움
-        Trading sent = tradeHistoryRepository.save(transferRecord(senderAccountId, stock.getId(), avgPrice, -quantity));
+        Trading sent = tradeHistoryRepository.save(transferRecord(senderAccountId, stock.getId(), avgPrice, marketPrice, -quantity));
         sent.setStockTransferId(sent.getId());
 
         // 수수료는 다른 회원에게 보낼 때만 받음. 같은 회원의 계좌끼리 옮기는 것은 무료
         if (!sender.getMemberId().equals(receiver.getMemberId())) {
-            long transferFee = TRANSFER_FEE_RATE.of(Math.multiplyExact(stock.getCurrentPrice(), quantity));
+            long transferFee = TRANSFER_FEE_RATE.of(Math.multiplyExact(marketPrice, quantity));
             if (transferFee > 0)
                 transactionService.changeBalance(sender, TransactionType.FEE, transferFee, "주식 이체 수수료", stock.getName(),
                         new TransactionCause.StockTransfer(sent.getId()));
@@ -167,17 +168,18 @@ public class StockService {
         receiverStockBalance.add(quantity, avgPrice);
         stockBalanceRepository.save(receiverStockBalance);
 
-        Trading received = transferRecord(receiverAccountId, stock.getId(), avgPrice, quantity);
+        Trading received = transferRecord(receiverAccountId, stock.getId(), avgPrice, marketPrice, quantity);
         received.setStockTransferId(sent.getId());
         tradeHistoryRepository.save(received);
         return "이체완료";
     }
 
-    private Trading transferRecord(Long accountId, Long stockId, long avgPrice, int signedQuantity) {
+    private Trading transferRecord(Long accountId, Long stockId, long avgPrice, long marketPrice, int signedQuantity) {
         Trading record = Trading.builder()
                 .accountId(accountId)
                 .stockId(stockId)
                 .price(avgPrice)
+                .marketPrice(marketPrice)
                 .quantity(signedQuantity)
                 .type(TradeType.TRANSFER)
                 .build();

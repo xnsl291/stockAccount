@@ -142,6 +142,9 @@ class DatabaseConstraintTest extends ApiTest {
 			"update trading set status = 'CANCELLED', filled_price = 1, trade_at = now() where id = :order | 'chk_trading_fill'",
 			"update trading set filled_price = null where id = :transfer | 'chk_trading_fill'",
 			"update trading set trade_at = null where id = :transfer | 'chk_trading_fill'",
+			"update trading set market_price = null where id = :transfer | 'chk_trading_market_price'",
+			"update trading set market_price = -1 where id = :transfer | 'chk_trading_market_price'",
+			"update trading set market_price = 1 where id = :order | 'chk_trading_market_price'",
 			"insert into transaction (account_id, type, amount, balance_after) values (-1, 'DEPOSIT', 1, 1) | `fk_transaction_account`",
 			"insert into transaction (account_id, type, amount, balance_after) values (null, 'DEPOSIT', 1, 1) | Column 'account_id' cannot be null",
 			"insert into transaction (account_id, type, amount, balance_after) values (:account, null, 1, 1) | Column 'type' cannot be null",
@@ -175,6 +178,7 @@ class DatabaseConstraintTest extends ApiTest {
 			"update account set balance = 0, held_amount = 0 where id = :account",
 			"update stock_balance set held_quantity = quantity, avg_price = 0 where account_id = :account",
 			"update trading set status = 'CANCELLED' where id = :order",
+			"update trading set market_price = 0 where id = :transfer",
 	})
 	void 한도에_걸친_값은_들어간다(String sql) {
 		assertThat(execute(sql)).isEqualTo(1);
@@ -190,8 +194,9 @@ class DatabaseConstraintTest extends ApiTest {
 	}
 
 	private long insertTrading(String type, String status, Long filledPrice, String tradeAt) {
-		jdbcTemplate.update("insert into trading (account_id, stock_id, type, status, price, quantity, filled_price, trade_at)"
-				+ " values (?, ?, ?, ?, 1000, ?, ?, ?)", accountId, stockId, type, status, "TRANSFER".equals(type) ? -1 : 1, filledPrice, tradeAt);
+		jdbcTemplate.update("insert into trading (account_id, stock_id, type, status, price, quantity, filled_price, trade_at, market_price)"
+				+ " values (?, ?, ?, ?, 1000, ?, ?, ?, ?)", accountId, stockId, type, status, "TRANSFER".equals(type) ? -1 : 1, filledPrice, tradeAt,
+				"TRANSFER".equals(type) ? 1_000L : null);
 		return jdbcTemplate.queryForObject("select last_insert_id()", Long.class);
 	}
 

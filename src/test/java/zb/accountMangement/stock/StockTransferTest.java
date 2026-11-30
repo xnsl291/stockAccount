@@ -22,6 +22,9 @@ import zb.accountMangement.account.model.entity.Account;
 import zb.accountMangement.common.type.RoleType;
 import zb.accountMangement.member.model.entity.Member;
 import zb.accountMangement.stock.model.entity.Stock;
+import zb.accountMangement.reconciliation.model.CheckResult;
+import zb.accountMangement.reconciliation.model.Mismatch;
+import zb.accountMangement.reconciliation.service.ReconciliationService;
 import zb.accountMangement.stock.model.entity.StockBalance;
 import zb.accountMangement.stock.repository.StockBalanceRepository;
 import zb.accountMangement.stock.repository.TradingRepository;
@@ -43,6 +46,8 @@ class StockTransferTest extends ApiTest {
 	TradingRepository tradingRepository;
 	@Autowired
 	JdbcTemplate jdbcTemplate;
+	@Autowired
+	ReconciliationService reconciliationService;
 	@Autowired
 	PlatformTransactionManager transactionManager;
 
@@ -210,6 +215,25 @@ class StockTransferTest extends ApiTest {
 		assertThat(holding(receiverAccount, stock)).get().extracting(StockBalance::getQuantity).isEqualTo(3);
 		// 매수 대금·수수료 10,001원과 이체 수수료 30원이 한 번씩만 빠짐
 		assertThat(balanceOf(account)).isEqualTo(100_000 - 10_001 - 30);
+	}
+
+	@Test
+	void 수수료가_0원인_다른_회원_이체는_수수료_기록이_없고_대사에서도_어긋나지_않는다() throws Exception {
+		Member member = saveMember();
+		Account account = saveAccount(member, 1_000);
+		Account otherAccount = saveAccount(saveMember());
+		Stock stock = saveStock(99);
+		buy(member, account, stock, 99, 1);
+
+		transfer(member, account, otherAccount, stock, 1).andExpect(status().isOk());
+
+		assertThat(balanceOf(account)).isEqualTo(1_000 - 99);
+		List<CheckResult> results = reconciliationService.findMismatches();
+		assertThat(results)
+				.as("다른 테스트가 남긴 불일치로 결과가 잘리면 이 계좌가 빠져도 통과하므로 잘리지 않아야 함")
+				.allMatch(result -> result.total() == result.mismatches().size());
+		assertThat(results).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
+				.doesNotContain(account.getId(), otherAccount.getId());
 	}
 
 	@Test
