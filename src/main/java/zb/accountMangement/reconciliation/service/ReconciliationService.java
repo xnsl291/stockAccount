@@ -1,8 +1,11 @@
 package zb.accountMangement.reconciliation.service;
 
+import java.sql.PreparedStatement;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
@@ -18,6 +21,8 @@ import zb.accountMangement.reconciliation.model.Subject;
 @Service
 @RequiredArgsConstructor
 public class ReconciliationService {
+	private static final int MAX_MISMATCHES_PER_CHECK = 100; // 임시값. 결과를 저장하고 보여 주게 되면 다시 정함
+
 	private final JdbcTemplate jdbcTemplate;
 
 	// 검사마다 다른 시점을 읽으면 도중에 커밋된 거래 때문에 멀쩡한 장부가 어긋나 보임.
@@ -28,10 +33,23 @@ public class ReconciliationService {
 	}
 
 	private CheckResult run(ReconciliationCheck check) {
-		List<Mismatch> mismatches = jdbcTemplate.query(check.sql(), (rs, rowNum) -> new Mismatch(check.id(),
-				rs.getObject("account_id", Long.class),
-				new Subject(Subject.Kind.valueOf(rs.getString("subject_kind")), rs.getObject("subject_id", Long.class)), rs.getString("field"),
-				rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
-		return new CheckResult(check.id(), mismatches.size(), mismatches);
+		// 전체 수는 DB가 세고 줄은 상한까지만 받아, 거래마다 어긋나도 메모리를 다 쓰지 않음
+		PreparedStatementCreator limited = connection -> {
+			PreparedStatement statement = connection.prepareStatement("SELECT c.*, COUNT(*) OVER () AS total FROM (" + check.sql()
+					+ ") c ORDER BY account_id, subject_id, field");
+			statement.setMaxRows(MAX_MISMATCHES_PER_CHECK);
+			return statement;
+		};
+		return jdbcTemplate.query(limited, rs -> {
+			long total = 0;
+			List<Mismatch> mismatches = new ArrayList<>();
+			while (rs.next()) {
+				total = rs.getLong("total");
+				Subject subject = new Subject(Subject.Kind.valueOf(rs.getString("subject_kind")), rs.getObject("subject_id", Long.class));
+				mismatches.add(new Mismatch(check.id(), rs.getObject("account_id", Long.class), subject, rs.getString("field"),
+						rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
+			}
+			return new CheckResult(check.id(), total, mismatches);
+		});
 	}
 }
