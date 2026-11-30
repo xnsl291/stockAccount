@@ -3,6 +3,9 @@ package zb.accountMangement.reconciliation;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.LongStream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +21,7 @@ import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.transaction.support.TransactionTemplate;
 import zb.accountMangement.account.model.entity.Account;
 import zb.accountMangement.member.model.entity.Member;
+import zb.accountMangement.reconciliation.model.CheckResult;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.model.Subject;
 import zb.accountMangement.reconciliation.service.ReconciliationService;
@@ -92,7 +96,8 @@ class ReconciliationTest extends ApiTest {
 	@Test
 	void 정상_거래만_있으면_불일치가_없다() {
 		assertThat(mismatchesInCopy()).isEmpty();
-		assertThat(reconciliationService.findMismatches()).extracting(Mismatch::accountId).doesNotContainAnyElementsOf(accounts.values());
+		assertThat(reconciliationService.findMismatches()).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
+				.doesNotContainAnyElementsOf(accounts.values());
 	}
 
 	@Test
@@ -100,6 +105,24 @@ class ReconciliationTest extends ApiTest {
 		copy.update("update trading set market_price = 0 where stock_transfer_id = ?", others.get("paidTransfer"));
 
 		assertThat(mismatchesInCopy()).isEmpty();
+	}
+
+	@Test
+	void 검사마다_100건까지만_돌려주고_전체_수를_함께_알려_준다() {
+		for (int i = 0; i < 150; i++)
+			copy.update("insert into transaction (id, account_id, type, amount, balance_after) values (?, ?, 'DEPOSIT', 1, ?)",
+					100_000_150 - i, accounts.get("cash"), 650 - i);
+		copy.update("update account set balance = 650 where id = ?", accounts.get("cash"));
+
+		Map<String, CheckResult> results = new ReconciliationService(copy).findMismatches().stream()
+				.collect(Collectors.toMap(CheckResult::checkId, Function.identity()));
+
+		assertThat(results).hasSize(17);
+		assertThat(results.get("R-17").total()).isEqualTo(150);
+		assertThat(results.get("R-17").mismatches()).extracting(mismatch -> mismatch.subject().id())
+				.containsExactlyElementsOf(LongStream.rangeClosed(100_000_001, 100_000_100).boxed().toList());
+		assertThat(results.get("R-18").total()).isEqualTo(1);
+		assertThat(results.get("R-1").total()).isZero();
 	}
 
 	// 칸 순서: 값을 트는 SQL | 실제 DB에서 거절하는 제약(받아 주면 -) | 보고해야 하는 불일치 전부(검사, 계좌, 기록 종류와 id, 견준 값, 기대값, 실제값)
@@ -272,7 +295,7 @@ class ReconciliationTest extends ApiTest {
 	}
 
 	private List<Mismatch> mismatchesInCopy() {
-		return new ReconciliationService(copy).findMismatches();
+		return new ReconciliationService(copy).findMismatches().stream().flatMap(result -> result.mismatches().stream()).toList();
 	}
 
 	private static String columnsOf(String table) {

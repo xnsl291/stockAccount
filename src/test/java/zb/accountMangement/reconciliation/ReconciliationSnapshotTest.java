@@ -15,6 +15,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 import zb.accountMangement.account.model.entity.Account;
 import zb.accountMangement.member.model.entity.Member;
+import zb.accountMangement.reconciliation.model.CheckResult;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.service.ReconciliationService;
 import zb.accountMangement.stock.model.entity.Stock;
@@ -44,7 +45,7 @@ class ReconciliationSnapshotTest extends ApiTest {
 	void 검사_사이에_커밋된_변경은_이번_검사에_보이지_않고_다음_검사에_보인다() throws Exception {
 		Account account = accountWithFilledOrder();
 		ExecutorService executor = Executors.newSingleThreadExecutor();
-		Future<List<Mismatch>> running;
+		Future<List<CheckResult>> running;
 		Map<String, Object> transaction;
 		try (Connection blocker = dataSource.getConnection()) {
 			blocker.createStatement().execute("lock tables system_entry write");
@@ -95,7 +96,8 @@ class ReconciliationSnapshotTest extends ApiTest {
 		throw new AssertionError("30초 안에 검사가 잠긴 테이블에서 멈추지 않음");
 	}
 
-	private static List<String> checksOf(List<Mismatch> mismatches, Account account) {
-		return mismatches.stream().filter(mismatch -> account.getId().equals(mismatch.accountId())).map(Mismatch::checkId).toList();
+	private static List<String> checksOf(List<CheckResult> results, Account account) {
+		return results.stream().flatMap(result -> result.mismatches().stream())
+				.filter(mismatch -> account.getId().equals(mismatch.accountId())).map(Mismatch::checkId).toList();
 	}
 }

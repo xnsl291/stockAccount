@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import zb.accountMangement.reconciliation.model.CheckResult;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.model.ReconciliationCheck;
 import zb.accountMangement.reconciliation.model.Subject;
@@ -22,14 +23,15 @@ public class ReconciliationService {
 	// 검사마다 다른 시점을 읽으면 도중에 커밋된 거래 때문에 멀쩡한 장부가 어긋나 보임.
 	// 부르는 쪽 트랜잭션에 끼면 그쪽 격리 수준과 이미 고정된 옛 스냅샷을 쓰게 되어 항상 새로 엶
 	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ, propagation = Propagation.REQUIRES_NEW)
-	public List<Mismatch> findMismatches() {
-		return ReconciliationChecks.ALL.stream().flatMap(check -> run(check).stream()).toList();
+	public List<CheckResult> findMismatches() {
+		return ReconciliationChecks.ALL.stream().map(this::run).toList();
 	}
 
-	private List<Mismatch> run(ReconciliationCheck check) {
-		return jdbcTemplate.query(check.sql(), (rs, rowNum) -> new Mismatch(check.id(),
+	private CheckResult run(ReconciliationCheck check) {
+		List<Mismatch> mismatches = jdbcTemplate.query(check.sql(), (rs, rowNum) -> new Mismatch(check.id(),
 				rs.getObject("account_id", Long.class),
 				new Subject(Subject.Kind.valueOf(rs.getString("subject_kind")), rs.getObject("subject_id", Long.class)), rs.getString("field"),
 				rs.getBigDecimal("expected"), rs.getBigDecimal("actual")));
+		return new CheckResult(check.id(), mismatches.size(), mismatches);
 	}
 }

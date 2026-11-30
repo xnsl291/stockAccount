@@ -22,6 +22,7 @@ import zb.accountMangement.account.model.entity.Account;
 import zb.accountMangement.common.type.RoleType;
 import zb.accountMangement.member.model.entity.Member;
 import zb.accountMangement.stock.model.entity.Stock;
+import zb.accountMangement.reconciliation.model.CheckResult;
 import zb.accountMangement.reconciliation.model.Mismatch;
 import zb.accountMangement.reconciliation.service.ReconciliationService;
 import zb.accountMangement.stock.model.entity.StockBalance;
@@ -227,7 +228,7 @@ class StockTransferTest extends ApiTest {
 		transfer(member, account, otherAccount, stock, 1).andExpect(status().isOk());
 
 		assertThat(balanceOf(account)).isEqualTo(1_000 - 99);
-		assertThat(reconciliationService.findMismatches()).extracting(Mismatch::accountId)
+		assertThat(reconciliationService.findMismatches()).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
 				.doesNotContain(account.getId(), otherAccount.getId());
 	}
 
