@@ -30,17 +30,19 @@ public class ReconciliationRunService {
 	// 트랜잭션을 걸지 않음. 걸면 검사가 도는 내내 쓰기 트랜잭션과 연결을 하나 더 붙잡게 되므로, 검사의 읽기 전용 트랜잭션이 닫힌 뒤 저장만 따로 묶음
 	public ReconciliationRunDetailResponse run(long requestedBy) {
 		LocalDateTime startedAt = LocalDateTime.now();
-		List<CheckResult> results;
+		long runId;
 		try {
-			results = reconciliationService.findMismatches();
+			List<CheckResult> results = reconciliationService.findMismatches();
+			runId = runRepository.insertSucceeded(requestedBy, startedAt, LocalDateTime.now(), results);
 		} catch (RuntimeException e) {
+			// 검사든 결과 저장이든 실패하면 "돌지 않음"과 구분되게 실패한 실행을 남김.
 			// 실패 기록을 남기다 다시 실패해도 원래 원인은 남도록 먼저 로그를 씀
-			log.error("대사 검사 실패", e);
-			long runId = runRepository.insertFailed(requestedBy, startedAt, LocalDateTime.now(), errorMessageOf(e));
-			log.error("실패한 대사를 실행 {}로 남김", runId);
+			log.error("대사 실행 실패", e);
+			long failedRunId = runRepository.insertFailed(requestedBy, startedAt, LocalDateTime.now(), errorMessageOf(e));
+			log.error("실패한 대사를 실행 {}로 남김", failedRunId);
 			throw new CustomException(ErrorCode.RECONCILIATION_FAILED);
 		}
-		return getRun(runRepository.insertSucceeded(requestedBy, startedAt, LocalDateTime.now(), results));
+		return getRun(runId);
 	}
 
 	public Page<ReconciliationRunResponse> getRuns(int page, int size) {
