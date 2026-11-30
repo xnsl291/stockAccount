@@ -45,23 +45,27 @@ class ReconciliationSnapshotTest extends ApiTest {
 	void 검사_사이에_커밋된_변경은_이번_검사에_보이지_않고_다음_검사에_보인다() throws Exception {
 		Account account = accountWithFilledOrder();
 		ExecutorService executor = Executors.newSingleThreadExecutor();
-		Future<List<CheckResult>> running;
-		Map<String, Object> transaction;
-		try (Connection blocker = dataSource.getConnection()) {
-			blocker.createStatement().execute("lock tables system_entry write");
-			try {
-				running = executor.submit(() -> transactionTemplate.execute(status -> reconciliationService.findMismatches()));
-				transaction = awaitBlockedTransaction();
-				jdbcTemplate.update("update trading set price = filled_price - 1 where account_id = ?", account.getId());
-			} finally {
-				blocker.createStatement().execute("unlock tables");
+		try {
+			Future<List<CheckResult>> running;
+			Map<String, Object> transaction;
+			try (Connection blocker = dataSource.getConnection()) {
+				blocker.createStatement().execute("lock tables system_entry write");
+				try {
+					running = executor.submit(() -> transactionTemplate.execute(status -> reconciliationService.findMismatches()));
+					transaction = awaitBlockedTransaction();
+					jdbcTemplate.update("update trading set price = filled_price - 1 where account_id = ?", account.getId());
+				} finally {
+					blocker.createStatement().execute("unlock tables");
+				}
 			}
-		}
 
-		assertThat(checksOf(running.get(30, TimeUnit.SECONDS), account)).isEmpty();
-		assertThat(checksOf(reconciliationService.findMismatches(), account)).containsExactly("R-11");
-		assertThat(transaction).containsEntry("read_only", 1L).containsEntry("isolation", "REPEATABLE READ");
-		executor.shutdown();
+			assertThat(checksOf(running.get(30, TimeUnit.SECONDS), account)).isEmpty();
+			assertThat(checksOf(reconciliationService.findMismatches(), account)).containsExactly("R-11");
+			assertThat(transaction).containsEntry("read_only", 1L).containsEntry("isolation", "REPEATABLE READ");
+		} finally {
+			executor.shutdownNow();
+			jdbcTemplate.update("update trading set price = filled_price where account_id = ?", account.getId());
+		}
 	}
 
 	@Test
