@@ -36,7 +36,7 @@ public class ReconciliationService {
 		// 전체 수는 DB가 세고 줄은 상한까지만 받아, 거래마다 어긋나도 메모리를 다 쓰지 않음
 		PreparedStatementCreator limited = connection -> {
 			PreparedStatement statement = connection.prepareStatement("SELECT c.*, COUNT(*) OVER () AS total FROM (" + check.sql()
-					+ ") c ORDER BY account_id, subject_id, field");
+					+ ") c ORDER BY account_id, subject_id, field, subject_kind, expected, actual");
 			statement.setMaxRows(MAX_MISMATCHES_PER_CHECK);
 			return statement;
 		};
