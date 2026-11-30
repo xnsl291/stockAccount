@@ -101,6 +101,9 @@ class ReconciliationSnapshotTest extends ApiTest {
 	}
 
 	private static List<String> checksOf(List<CheckResult> results, Account account) {
+		assertThat(results)
+				.as("다른 테스트가 남긴 불일치로 결과가 잘리면 이 계좌가 빠져도 통과하므로 잘리지 않아야 함")
+				.allMatch(result -> result.total() == result.mismatches().size());
 		return results.stream().flatMap(result -> result.mismatches().stream())
 				.filter(mismatch -> account.getId().equals(mismatch.accountId())).map(Mismatch::checkId).toList();
 	}

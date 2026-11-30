@@ -96,7 +96,11 @@ class ReconciliationTest extends ApiTest {
 	@Test
 	void 정상_거래만_있으면_불일치가_없다() {
 		assertThat(mismatchesInCopy()).isEmpty();
-		assertThat(reconciliationService.findMismatches()).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
+		List<CheckResult> results = reconciliationService.findMismatches();
+		assertThat(results)
+				.as("다른 테스트가 남긴 불일치로 결과가 잘리면 이 계좌가 빠져도 통과하므로 잘리지 않아야 함")
+				.allMatch(result -> result.total() == result.mismatches().size());
+		assertThat(results).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
 				.doesNotContainAnyElementsOf(accounts.values());
 	}
 
