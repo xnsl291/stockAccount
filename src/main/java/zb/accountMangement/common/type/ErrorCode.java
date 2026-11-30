@@ -54,6 +54,11 @@ public enum ErrorCode {
     DUPLICATED_STOCK_CODE(HttpStatus.CONFLICT,"이미 등록된 종목코드입니다."),
     ORDER_NOT_EXIST(HttpStatus.NOT_FOUND,"주문 정보가 존재하지 않습니다."),
     ORDER_NOT_PENDING(HttpStatus.BAD_REQUEST,"체결되지 않은 주문만 취소할 수 있습니다."),
+
+    //reconciliation
+    // 장부가 틀렸다는 뜻이 아니라 검사를 끝내지 못했다는 뜻. 실패한 실행은 오류와 함께 기록에 남음
+    RECONCILIATION_FAILED(HttpStatus.INTERNAL_SERVER_ERROR,"대사 검사를 마치지 못했습니다. 실행 기록에서 오류를 확인해 주세요."),
+    RECONCILIATION_RUN_NOT_EXIST(HttpStatus.NOT_FOUND,"대사 실행 기록이 존재하지 않습니다."),
     ;
 
     private final HttpStatus status;
