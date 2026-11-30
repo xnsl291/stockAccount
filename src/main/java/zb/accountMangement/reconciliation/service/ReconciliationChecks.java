@@ -23,9 +23,8 @@ final class ReconciliationChecks {
 					SELECT a.id AS account_id, CASE WHEN t.id IS NULL THEN 'NONE' ELSE 'TRANSACTION' END AS subject_kind, t.id AS subject_id, 'balance' AS field,
 					       COALESCE(t.balance_after, 0) AS expected, a.balance AS actual
 					FROM account a
-					LEFT JOIN (SELECT id, account_id, balance_after,
-					                  ROW_NUMBER() OVER (PARTITION BY account_id ORDER BY id DESC) AS recency
-					           FROM transaction) t ON t.account_id = a.id AND t.recency = 1
+					LEFT JOIN (SELECT account_id, MAX(id) AS id FROM transaction GROUP BY account_id) l ON l.account_id = a.id
+					LEFT JOIN transaction t ON t.id = l.id
 					WHERE a.balance <> COALESCE(t.balance_after, 0)
 					"""),
 			// 0 <= 묶인 금액 <= 잔액
