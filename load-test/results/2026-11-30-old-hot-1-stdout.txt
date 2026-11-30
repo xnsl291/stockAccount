@@ -1,0 +1,753 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/hot-account.js
+        output: csv (/scripts/results/2026-11-30-old-hot-1.csv.gz)
+
+     scenarios: (100.00%) 3 scenarios, 900 max VUs, 3m50s max duration (incl. graceful stop):
+              * hot_withdraw: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: withdraw, gracefulStop: 30s)
+              * hot_order: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: order, startTime: 40s, gracefulStop: 30s)
+              * hot_cancel: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: cancel, startTime: 1m20s, gracefulStop: 30s)
+
+
+running (0m00.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m00.6s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  39.4s        
+hot_cancel   • [   0% ] waiting  1m19.4s      
+
+running (0m01.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m01.6s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  38.4s        
+hot_cancel   • [   0% ] waiting  1m18.4s      
+
+running (0m02.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m02.6s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  37.4s        
+hot_cancel   • [   0% ] waiting  1m17.4s      
+
+running (0m03.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m03.6s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  36.4s        
+hot_cancel   • [   0% ] waiting  1m16.4s      
+
+running (0m04.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m04.6s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  35.4s        
+hot_cancel   • [   0% ] waiting  1m15.4s      
+
+running (0m05.9s), 282/900 VUs, 18 complete and 0 interrupted iterations
+hot_withdraw   [   6% ] 300 VUs  0m05.6s/2m0s  018/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  34.4s        
+hot_cancel   • [   0% ] waiting  1m14.4s      
+
+running (0m06.9s), 176/900 VUs, 124 complete and 0 interrupted iterations
+hot_withdraw   [  41% ] 300 VUs  0m06.6s/2m0s  124/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  33.4s        
+hot_cancel   • [   0% ] waiting  1m13.4s      
+
+running (0m07.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  32.4s        
+hot_cancel   • [   0% ] waiting  1m12.4s      
+
+running (0m08.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  31.4s        
+hot_cancel   • [   0% ] waiting  1m11.4s      
+
+running (0m09.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  30.4s        
+hot_cancel   • [   0% ] waiting  1m10.4s      
+
+running (0m10.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  29.4s        
+hot_cancel   • [   0% ] waiting  1m09.4s      
+
+running (0m11.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  28.4s        
+hot_cancel   • [   0% ] waiting  1m08.4s      
+
+running (0m12.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  27.4s        
+hot_cancel   • [   0% ] waiting  1m07.4s      
+
+running (0m13.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  26.4s        
+hot_cancel   • [   0% ] waiting  1m06.4s      
+
+running (0m14.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  25.4s        
+hot_cancel   • [   0% ] waiting  1m05.4s      
+
+running (0m15.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  24.4s        
+hot_cancel   • [   0% ] waiting  1m04.4s      
+
+running (0m16.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  23.4s        
+hot_cancel   • [   0% ] waiting  1m03.4s      
+
+running (0m17.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  22.4s        
+hot_cancel   • [   0% ] waiting  1m02.4s      
+
+running (0m18.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  21.4s        
+hot_cancel   • [   0% ] waiting  1m01.4s      
+
+running (0m19.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  20.4s        
+hot_cancel   • [   0% ] waiting  1m00.4s      
+
+running (0m20.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  19.4s        
+hot_cancel   • [   0% ] waiting  0m59.4s      
+
+running (0m21.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  18.4s        
+hot_cancel   • [   0% ] waiting  0m58.4s      
+
+running (0m22.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  17.4s        
+hot_cancel   • [   0% ] waiting  0m57.4s      
+
+running (0m23.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  16.4s        
+hot_cancel   • [   0% ] waiting  0m56.4s      
+
+running (0m24.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  15.4s        
+hot_cancel   • [   0% ] waiting  0m55.4s      
+
+running (0m25.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  14.4s        
+hot_cancel   • [   0% ] waiting  0m54.4s      
+
+running (0m26.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  13.4s        
+hot_cancel   • [   0% ] waiting  0m53.4s      
+
+running (0m27.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  12.4s        
+hot_cancel   • [   0% ] waiting  0m52.4s      
+
+running (0m28.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  11.4s        
+hot_cancel   • [   0% ] waiting  0m51.4s      
+
+running (0m29.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  10.4s        
+hot_cancel   • [   0% ] waiting  0m50.4s      
+
+running (0m30.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  09.4s        
+hot_cancel   • [   0% ] waiting  0m49.4s      
+
+running (0m31.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  08.4s        
+hot_cancel   • [   0% ] waiting  0m48.4s      
+
+running (0m32.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  07.4s        
+hot_cancel   • [   0% ] waiting  0m47.4s      
+
+running (0m33.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  06.4s        
+hot_cancel   • [   0% ] waiting  0m46.4s      
+
+running (0m34.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  05.4s        
+hot_cancel   • [   0% ] waiting  0m45.4s      
+
+running (0m35.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  04.4s        
+hot_cancel   • [   0% ] waiting  0m44.4s      
+
+running (0m36.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  03.4s        
+hot_cancel   • [   0% ] waiting  0m43.4s      
+
+running (0m37.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  02.4s        
+hot_cancel   • [   0% ] waiting  0m42.4s      
+
+running (0m38.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  01.4s        
+hot_cancel   • [   0% ] waiting  0m41.4s      
+
+running (0m39.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  00.4s        
+hot_cancel   • [   0% ] waiting  0m40.4s      
+
+running (0m40.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m00.6s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m39.4s      
+
+running (0m41.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m01.6s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m38.4s      
+
+running (0m42.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m02.6s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m37.4s      
+
+running (0m43.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m03.6s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m36.4s      
+
+running (0m44.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m04.6s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m35.4s      
+
+running (0m45.9s), 299/900 VUs, 301 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m05.6s/2m0s  001/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m34.4s      
+
+running (0m46.9s), 225/900 VUs, 375 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [  25% ] 300 VUs  0m06.6s/2m0s  075/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m33.4s      
+
+running (0m47.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m32.4s      
+
+running (0m48.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m31.4s      
+
+running (0m49.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m30.4s      
+
+running (0m50.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m29.4s      
+
+running (0m51.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m28.4s      
+
+running (0m52.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m27.4s      
+
+running (0m53.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m26.4s      
+
+running (0m54.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m25.4s      
+
+running (0m55.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m24.4s      
+
+running (0m56.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m23.4s      
+
+running (0m57.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m22.4s      
+
+running (0m58.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m21.4s      
+
+running (0m59.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m20.4s      
+
+running (1m00.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m19.4s      
+
+running (1m01.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m18.4s      
+
+running (1m02.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m17.4s      
+
+running (1m03.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m16.4s      
+
+running (1m04.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m15.4s      
+
+running (1m05.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m14.4s      
+
+running (1m06.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m13.4s      
+
+running (1m07.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m12.4s      
+
+running (1m08.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m11.4s      
+
+running (1m09.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m10.4s      
+
+running (1m10.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m09.4s      
+
+running (1m11.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m08.4s      
+
+running (1m12.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m07.4s      
+
+running (1m13.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m06.4s      
+
+running (1m14.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m05.4s      
+
+running (1m15.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m04.4s      
+
+running (1m16.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m03.4s      
+
+running (1m17.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m02.4s      
+
+running (1m18.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m01.4s      
+
+running (1m19.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m00.4s      
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial tcp 192.168.65.254:8080: connect: connection refused"
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:26:01Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+
+running (1m20.9s), 151/900 VUs, 749 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  50% ] 300 VUs  0m00.6s/2m0s  149/300 iters, 1 per VU
+
+     data_received........................: 4.2 MB 52 kB/s
+     data_sent............................: 669 kB 8.2 kB/s
+     http_req_blocked.....................: avg=2.29ms   min=0s       med=5.69µs   p(90)=6.15ms   p(95)=14.62ms  p(99)=23.09ms max=40.53ms count=1660
+     http_req_connecting..................: avg=2.24ms   min=0s       med=0s       p(90)=5.48ms   p(95)=14.57ms  p(99)=22.92ms max=40.44ms count=1660
+     http_req_duration....................: avg=1.09s    min=0s       med=274.55ms p(90)=3.16s    p(95)=3.25s    p(99)=3.33s   max=3.37s   count=1660
+       { expected_response:true }.........: avg=570.95ms min=5.78ms   med=16.98ms  p(90)=2.39s    p(95)=2.7s     p(99)=2.98s   max=3.18s   count=1045
+     ✓ { name:hot_cancel }................: avg=825.4ms  min=201.11ms med=878.09ms p(90)=1.01s    p(95)=1.02s    p(99)=1.07s   max=1.13s   count=158 
+     ✓ { name:hot_order }.................: avg=2.83s    min=1.39s    med=2.81s    p(90)=3.3s     p(95)=3.34s    p(99)=3.36s   max=3.37s   count=300 
+     ✓ { name:hot_withdraw }..............: avg=2.62s    min=1.13s    med=2.68s    p(90)=3.24s    p(95)=3.27s    p(99)=3.29s   max=3.29s   count=300 
+     ✓ { scenario:hot_cancel }............: avg=383.95ms min=0s       med=275.64ms p(90)=987.69ms p(95)=1.01s    p(99)=1.03s   max=1.13s   count=458 
+     ✓ { scenario:hot_order }.............: avg=1.42s    min=5.78ms   med=707.77ms p(90)=3.24s    p(95)=3.3s     p(99)=3.36s   max=3.37s   count=600 
+     ✓ { scenario:hot_withdraw }..........: avg=1.32s    min=10.11ms  med=639.81ms p(90)=3.19s    p(95)=3.24s    p(99)=3.28s   max=3.29s   count=600 
+     http_req_failed......................: 37.04% 615 out of 1660
+     ✓ { scenario:hot_cancel }............: 46.72% 214 out of 458
+     ✓ { scenario:hot_order }.............: 33.50% 201 out of 600
+     ✓ { scenario:hot_withdraw }..........: 33.33% 200 out of 600
+     http_req_receiving...................: avg=559.21µs min=0s       med=136.64µs p(90)=1.29ms   p(95)=3.05ms   p(99)=7.68ms  max=16ms    count=1660
+     http_req_sending.....................: avg=63.37µs  min=0s       med=33.04µs  p(90)=88.92µs  p(95)=127.37µs p(99)=1.24ms  max=3.15ms  count=1660
+     http_req_tls_handshaking.............: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s      max=0s      count=1660
+     http_req_waiting.....................: avg=1.09s    min=0s       med=272.67ms p(90)=3.16s    p(95)=3.25s    p(99)=3.33s   max=3.37s   count=1660
+     http_reqs............................: 1660   20.308923/s
+     iteration_duration...................: avg=4.69s    min=12.16ms  med=6.49s    p(90)=7.25s    p(95)=7.29s    p(99)=7.35s   max=7.37s   count=900 
+     iterations...........................: 900    11.010862/s
+     status_by_request....................: 758    9.273593/s
+     ✓ { name:hot_cancel,status:200 }.....: 86     1.052149/s
+     ✓ { name:hot_cancel,status:400 }.....: 72     0.880869/s
+     ✓ { name:hot_cancel,status:401 }.....: 0      0/s
+     ✓ { name:hot_cancel,status:409 }.....: 0      0/s
+     ✓ { name:hot_cancel,status:500 }.....: 0      0/s
+     ✓ { name:hot_order,status:200 }......: 99     1.211195/s
+     ✓ { name:hot_order,status:400 }......: 201    2.459093/s
+     ✓ { name:hot_order,status:401 }......: 0      0/s
+     ✓ { name:hot_order,status:409 }......: 0      0/s
+     ✓ { name:hot_order,status:500 }......: 0      0/s
+     ✓ { name:hot_withdraw,status:200 }...: 100    1.223429/s
+     ✓ { name:hot_withdraw,status:400 }...: 200    2.446858/s
+     ✓ { name:hot_withdraw,status:401 }...: 0      0/s
+     ✓ { name:hot_withdraw,status:409 }...: 0      0/s
+     ✓ { name:hot_withdraw,status:500 }...: 0      0/s
+     vus..................................: 151    min=0           max=300
+     vus_max..............................: 900    min=900         max=900
+
+
+running (1m21.7s), 000/900 VUs, 900 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.4s/2m0s  300/300 iters, 1 per VU
+hot_cancel   ✓ [ 100% ] 300 VUs  0m01.4s/2m0s  300/300 iters, 1 per VU

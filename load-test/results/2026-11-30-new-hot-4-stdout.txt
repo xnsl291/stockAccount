@@ -1,0 +1,672 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/hot-account.js
+        output: csv (/scripts/results/2026-11-30-new-hot-4.csv.gz)
+
+     scenarios: (100.00%) 3 scenarios, 900 max VUs, 3m50s max duration (incl. graceful stop):
+              * hot_withdraw: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: withdraw, gracefulStop: 30s)
+              * hot_order: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: order, startTime: 40s, gracefulStop: 30s)
+              * hot_cancel: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: cancel, startTime: 1m20s, gracefulStop: 30s)
+
+
+running (0m00.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m00.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  39.7s        
+hot_cancel   • [   0% ] waiting  1m19.7s      
+
+running (0m01.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m01.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  38.7s        
+hot_cancel   • [   0% ] waiting  1m18.7s      
+
+running (0m02.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m02.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  37.7s        
+hot_cancel   • [   0% ] waiting  1m17.7s      
+
+running (0m03.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m03.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  36.7s        
+hot_cancel   • [   0% ] waiting  1m16.7s      
+
+running (0m04.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m04.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  35.7s        
+hot_cancel   • [   0% ] waiting  1m15.7s      
+
+running (0m05.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m05.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  34.7s        
+hot_cancel   • [   0% ] waiting  1m14.7s      
+
+running (0m06.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m06.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  33.7s        
+hot_cancel   • [   0% ] waiting  1m13.7s      
+
+running (0m07.9s), 300/900 VUs, 0 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs  0m07.3s/2m0s  000/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  32.7s        
+hot_cancel   • [   0% ] waiting  1m12.7s      
+
+running (0m08.9s), 285/900 VUs, 15 complete and 0 interrupted iterations
+hot_withdraw   [   5% ] 300 VUs  0m08.3s/2m0s  015/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  31.7s        
+hot_cancel   • [   0% ] waiting  1m11.7s      
+
+running (0m09.9s), 236/900 VUs, 64 complete and 0 interrupted iterations
+hot_withdraw   [  21% ] 300 VUs  0m09.3s/2m0s  064/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  30.7s        
+hot_cancel   • [   0% ] waiting  1m10.7s      
+
+running (0m10.9s), 153/900 VUs, 147 complete and 0 interrupted iterations
+hot_withdraw   [  49% ] 300 VUs  0m10.3s/2m0s  147/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  29.7s        
+hot_cancel   • [   0% ] waiting  1m09.7s      
+
+running (0m11.9s), 007/900 VUs, 293 complete and 0 interrupted iterations
+hot_withdraw   [  98% ] 300 VUs  0m11.3s/2m0s  293/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  28.7s        
+hot_cancel   • [   0% ] waiting  1m08.7s      
+
+running (0m12.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  27.7s        
+hot_cancel   • [   0% ] waiting  1m07.7s      
+
+running (0m13.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  26.7s        
+hot_cancel   • [   0% ] waiting  1m06.7s      
+
+running (0m14.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  25.7s        
+hot_cancel   • [   0% ] waiting  1m05.7s      
+
+running (0m15.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  24.7s        
+hot_cancel   • [   0% ] waiting  1m04.7s      
+
+running (0m16.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  23.7s        
+hot_cancel   • [   0% ] waiting  1m03.7s      
+
+running (0m17.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  22.7s        
+hot_cancel   • [   0% ] waiting  1m02.7s      
+
+running (0m18.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  21.7s        
+hot_cancel   • [   0% ] waiting  1m01.7s      
+
+running (0m19.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  20.7s        
+hot_cancel   • [   0% ] waiting  1m00.7s      
+
+running (0m20.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  19.7s        
+hot_cancel   • [   0% ] waiting  0m59.7s      
+
+running (0m21.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  18.7s        
+hot_cancel   • [   0% ] waiting  0m58.7s      
+
+running (0m22.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  17.7s        
+hot_cancel   • [   0% ] waiting  0m57.7s      
+
+running (0m23.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  16.7s        
+hot_cancel   • [   0% ] waiting  0m56.7s      
+
+running (0m24.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  15.7s        
+hot_cancel   • [   0% ] waiting  0m55.7s      
+
+running (0m25.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  14.7s        
+hot_cancel   • [   0% ] waiting  0m54.7s      
+
+running (0m26.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  13.7s        
+hot_cancel   • [   0% ] waiting  0m53.7s      
+
+running (0m27.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  12.7s        
+hot_cancel   • [   0% ] waiting  0m52.7s      
+
+running (0m28.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  11.7s        
+hot_cancel   • [   0% ] waiting  0m51.7s      
+
+running (0m29.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  10.7s        
+hot_cancel   • [   0% ] waiting  0m50.7s      
+
+running (0m30.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  09.7s        
+hot_cancel   • [   0% ] waiting  0m49.7s      
+
+running (0m31.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  08.7s        
+hot_cancel   • [   0% ] waiting  0m48.7s      
+
+running (0m32.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  07.7s        
+hot_cancel   • [   0% ] waiting  0m47.7s      
+
+running (0m33.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  06.7s        
+hot_cancel   • [   0% ] waiting  0m46.7s      
+
+running (0m34.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  05.7s        
+hot_cancel   • [   0% ] waiting  0m45.7s      
+
+running (0m35.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  04.7s        
+hot_cancel   • [   0% ] waiting  0m44.7s      
+
+running (0m36.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  03.7s        
+hot_cancel   • [   0% ] waiting  0m43.7s      
+
+running (0m37.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  02.7s        
+hot_cancel   • [   0% ] waiting  0m42.7s      
+
+running (0m38.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  01.7s        
+hot_cancel   • [   0% ] waiting  0m41.7s      
+
+running (0m39.9s), 000/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    • [   0% ] waiting  00.7s        
+hot_cancel   • [   0% ] waiting  0m40.7s      
+
+running (0m40.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m00.3s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m39.7s      
+
+running (0m41.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m01.3s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m38.7s      
+
+running (0m42.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m02.3s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m37.7s      
+
+running (0m43.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m03.3s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m36.7s      
+
+running (0m44.9s), 300/900 VUs, 300 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   0% ] 300 VUs  0m04.3s/2m0s  000/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m35.7s      
+
+running (0m45.9s), 298/900 VUs, 302 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [   1% ] 300 VUs  0m05.3s/2m0s  002/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m34.7s      
+
+running (0m46.9s), 253/900 VUs, 347 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [  16% ] 300 VUs  0m06.3s/2m0s  047/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m33.7s      
+
+running (0m47.9s), 002/900 VUs, 598 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order      [  99% ] 300 VUs  0m07.3s/2m0s  298/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m32.7s      
+
+running (0m48.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m31.7s      
+
+running (0m49.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m30.7s      
+
+running (0m50.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m29.7s      
+
+running (0m51.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m28.7s      
+
+running (0m52.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m27.7s      
+
+running (0m53.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m26.7s      
+
+running (0m54.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m25.7s      
+
+running (0m55.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m24.7s      
+
+running (0m56.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m23.7s      
+
+running (0m57.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m22.7s      
+
+running (0m58.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m21.7s      
+
+running (0m59.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m20.7s      
+
+running (1m00.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m19.7s      
+
+running (1m01.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m18.7s      
+
+running (1m02.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m17.7s      
+
+running (1m03.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m16.7s      
+
+running (1m04.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m15.7s      
+
+running (1m05.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m14.7s      
+
+running (1m06.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m13.7s      
+
+running (1m07.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m12.7s      
+
+running (1m08.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m11.7s      
+
+running (1m09.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m10.7s      
+
+running (1m10.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m09.7s      
+
+running (1m11.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m08.7s      
+
+running (1m12.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m07.7s      
+
+running (1m13.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m06.7s      
+
+running (1m14.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m05.7s      
+
+running (1m15.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m04.7s      
+
+running (1m16.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m03.7s      
+
+running (1m17.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m02.7s      
+
+running (1m18.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m01.7s      
+
+running (1m19.9s), 000/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   • [   0% ] waiting  0m00.7s      
+
+running (1m20.9s), 300/900 VUs, 600 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [   0% ] 300 VUs  0m00.3s/2m0s  000/300 iters, 1 per VU
+
+running (1m21.9s), 284/900 VUs, 616 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [   5% ] 300 VUs  0m01.3s/2m0s  016/300 iters, 1 per VU
+
+running (1m22.9s), 095/900 VUs, 805 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  68% ] 300 VUs  0m02.3s/2m0s  205/300 iters, 1 per VU
+
+running (1m23.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m03.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m24.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m04.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m25.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m05.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m26.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m06.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m27.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m07.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m28.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m08.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m29.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m09.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m30.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m10.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m31.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m11.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m32.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m12.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m33.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m13.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m34.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m14.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m35.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m15.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m36.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m16.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m37.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m17.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m38.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m18.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m39.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m19.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m40.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m20.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m41.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m21.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m42.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m22.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m43.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m23.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m44.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m24.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m45.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m25.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m46.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m26.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m47.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m27.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m48.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m28.3s/2m0s  271/300 iters, 1 per VU
+
+running (1m49.9s), 029/900 VUs, 871 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel     [  90% ] 300 VUs  0m29.3s/2m0s  271/300 iters, 1 per VU
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+time="2026-11-30T01:41:56Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/api/stocks/1002/history?status=PENDING\": dial: i/o timeout"
+time="2026-11-30T01:41:56Z" level=error msg="GoError: the body is null so we can't transform it to JSON - this likely was because of a request error getting the response\n\tat reflect.methodValueCall (native)\n\tat cancel (file:///scripts/hot-account.js:55:118(13))\n" executor=per-vu-iterations scenario=hot_cancel source=stacktrace
+
+     data_received........................: 6.3 MB 57 kB/s
+     data_sent............................: 763 kB 6.9 kB/s
+     http_req_blocked.....................: avg=7.61ms   min=0s       med=14.51µs  p(90)=31.39ms p(95)=51.14ms  p(99)=54.27ms max=56.25ms count=1773
+     http_req_connecting..................: avg=7.54ms   min=0s       med=0s       p(90)=30.98ms p(95)=51.06ms  p(99)=53.96ms max=56.23ms count=1773
+     http_req_duration....................: avg=1.8s     min=0s       med=759.13ms p(90)=5.82s   p(95)=7.04s    p(99)=7.24s   max=7.27s   count=1773
+       { expected_response:true }.........: avg=954.83ms min=6.52ms   med=295.3ms  p(90)=2.79s   p(95)=4.88s    p(99)=5.54s   max=5.72s   count=1170
+     ✓ { name:hot_cancel }................: avg=1.15s    min=258.39ms med=1.26s    p(90)=1.53s   p(95)=1.72s    p(99)=1.77s   max=1.91s   count=271 
+     ✓ { name:hot_order }.................: avg=2.65s    min=752.59ms med=2.56s    p(90)=3.18s   p(95)=3.22s    p(99)=3.26s   max=3.26s   count=300 
+     ✓ { name:hot_withdraw }..............: avg=6.13s    min=3.63s    med=6.31s    p(90)=7.21s   p(95)=7.25s    p(99)=7.27s   max=7.27s   count=300 
+     ✓ { scenario:hot_cancel }............: avg=895.09ms min=0s       med=760.14ms p(90)=1.53s   p(95)=1.67s    p(99)=1.82s   max=2.13s   count=571 
+     ✓ { scenario:hot_order }.............: avg=1.33s    min=6.52ms   med=386.15ms p(90)=3.1s    p(95)=3.18s    p(99)=3.25s   max=3.26s   count=600 
+     ✓ { scenario:hot_withdraw }..........: avg=3.14s    min=21.26ms  med=2.04s    p(90)=7.14s   p(95)=7.21s    p(99)=7.26s   max=7.27s   count=600 
+     http_req_failed......................: 34.01% 603 out of 1773
+     ✓ { scenario:hot_cancel }............: 35.37% 202 out of 571
+     ✓ { scenario:hot_order }.............: 33.50% 201 out of 600
+     ✓ { scenario:hot_withdraw }..........: 33.33% 200 out of 600
+     http_req_receiving...................: avg=4.62ms   min=0s       med=168.18µs p(90)=9.34ms  p(95)=41.9ms   p(99)=66.99ms max=87.77ms count=1773
+     http_req_sending.....................: avg=69.73µs  min=0s       med=33.37µs  p(90)=99.96µs p(95)=140.53µs p(99)=1.17ms  max=2.87ms  count=1773
+     http_req_tls_handshaking.............: avg=0s       min=0s       med=0s       p(90)=0s      p(95)=0s       p(99)=0s      max=0s      count=1773
+     http_req_waiting.....................: avg=1.79s    min=0s       med=758.81ms p(90)=5.82s   p(95)=7.04s    p(99)=7.24s   max=7.27s   count=1773
+     http_reqs............................: 1773   16.021432/s
+     iteration_duration...................: avg=7.14s    min=769.11ms med=6.75s    p(90)=11.14s  p(95)=11.24s   p(99)=30s     max=30s     count=900 
+     iterations...........................: 900    8.132707/s
+     status_by_request....................: 871    7.870653/s
+     ✓ { name:hot_cancel,status:200 }.....: 98     0.885561/s
+     ✓ { name:hot_cancel,status:400 }.....: 173    1.563287/s
+     ✓ { name:hot_cancel,status:401 }.....: 0      0/s
+     ✓ { name:hot_cancel,status:409 }.....: 0      0/s
+     ✓ { name:hot_cancel,status:500 }.....: 0      0/s
+     ✓ { name:hot_order,status:200 }......: 99     0.894598/s
+     ✓ { name:hot_order,status:400 }......: 201    1.816304/s
+     ✓ { name:hot_order,status:401 }......: 0      0/s
+     ✓ { name:hot_order,status:409 }......: 0      0/s
+     ✓ { name:hot_order,status:500 }......: 0      0/s
+     ✓ { name:hot_withdraw,status:200 }...: 100    0.903634/s
+     ✓ { name:hot_withdraw,status:400 }...: 200    1.807268/s
+     ✓ { name:hot_withdraw,status:401 }...: 0      0/s
+     ✓ { name:hot_withdraw,status:409 }...: 0      0/s
+     ✓ { name:hot_withdraw,status:500 }...: 0      0/s
+     vus..................................: 29     min=0           max=300
+     vus_max..............................: 900    min=900         max=900
+
+
+running (1m50.7s), 000/900 VUs, 900 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs  0m11.3s/2m0s  300/300 iters, 1 per VU
+hot_order    ✓ [ 100% ] 300 VUs  0m07.3s/2m0s  300/300 iters, 1 per VU
+hot_cancel   ✓ [ 100% ] 300 VUs  0m30.0s/2m0s  300/300 iters, 1 per VU
