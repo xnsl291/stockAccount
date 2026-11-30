@@ -1,0 +1,192 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/other-account.js
+        output: csv (/scripts/results/2026-11-30-new-other-1.csv.gz)
+
+     scenarios: (100.00%) 2 scenarios, 1300 max VUs, 2m30s max duration (incl. graceful stop):
+              * hot_withdraw: 1 iterations for each of 300 VUs (maxDuration: 2m0s, exec: withdraw, gracefulStop: 30s)
+              * other: 20.00 iterations/s for 30s (maxVUs: 100-1000, exec: other, gracefulStop: 30s)
+
+
+Run            [ 100% ] setup()
+hot_withdraw   [   0% ]
+other          [   0% ]
+
+Run            [ 100% ] setup()
+hot_withdraw   [   0% ]
+other          [   0% ]
+
+Run            [ 100% ] setup()
+hot_withdraw   [   0% ]
+other          [   0% ]
+
+running (0m04.0s), 0301/0400 VUs, 12 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs        0m00.6s/2m0s  000/300 iters, 1 per VU
+other          [   2% ] 0001/0100 VUs  00.6s/30s     20.00 iters/s
+
+running (0m05.0s), 0300/0400 VUs, 33 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs        0m01.6s/2m0s  000/300 iters, 1 per VU
+other          [   5% ] 0000/0100 VUs  01.6s/30s     20.00 iters/s
+
+running (0m06.0s), 0302/0400 VUs, 51 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs        0m02.6s/2m0s  000/300 iters, 1 per VU
+other          [   9% ] 0002/0100 VUs  02.6s/30s     20.00 iters/s
+
+running (0m07.0s), 0300/0400 VUs, 73 complete and 0 interrupted iterations
+hot_withdraw   [   0% ] 300 VUs        0m03.6s/2m0s  000/300 iters, 1 per VU
+other          [  12% ] 0000/0100 VUs  03.6s/30s     20.00 iters/s
+
+running (0m08.0s), 0311/0400 VUs, 82 complete and 0 interrupted iterations
+hot_withdraw   [   1% ] 300 VUs        0m04.6s/2m0s  002/300 iters, 1 per VU
+other          [  15% ] 0013/0100 VUs  04.6s/30s     20.00 iters/s
+
+running (0m09.0s), 0270/0400 VUs, 143 complete and 0 interrupted iterations
+hot_withdraw   [  21% ] 300 VUs        0m05.6s/2m0s  063/300 iters, 1 per VU
+other          [  19% ] 0033/0100 VUs  05.6s/30s     20.00 iters/s
+
+running (0m10.0s), 0155/0400 VUs, 278 complete and 0 interrupted iterations
+hot_withdraw   [  62% ] 300 VUs        0m06.6s/2m0s  185/300 iters, 1 per VU
+other          [  22% ] 0040/0100 VUs  06.6s/30s     20.00 iters/s
+
+running (0m11.0s), 0110/0400 VUs, 343 complete and 0 interrupted iterations
+hot_withdraw   [  77% ] 300 VUs        0m07.6s/2m0s  231/300 iters, 1 per VU
+other          [  25% ] 0041/0100 VUs  07.6s/30s     20.00 iters/s
+
+running (0m12.0s), 0000/0400 VUs, 473 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  29% ] 0000/0100 VUs  08.6s/30s     20.00 iters/s
+
+running (0m13.0s), 0001/0400 VUs, 492 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  32% ] 0001/0100 VUs  09.6s/30s     20.00 iters/s
+
+running (0m14.0s), 0001/0400 VUs, 512 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  35% ] 0001/0100 VUs  10.6s/30s     20.00 iters/s
+
+running (0m15.0s), 0000/0400 VUs, 533 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  39% ] 0000/0100 VUs  11.6s/30s     20.00 iters/s
+
+running (0m16.0s), 0002/0400 VUs, 551 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  42% ] 0002/0100 VUs  12.6s/30s     20.00 iters/s
+
+running (0m17.0s), 0001/0400 VUs, 572 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  45% ] 0001/0100 VUs  13.6s/30s     20.00 iters/s
+
+running (0m18.0s), 0001/0400 VUs, 592 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  49% ] 0001/0100 VUs  14.6s/30s     20.00 iters/s
+
+running (0m19.0s), 0000/0400 VUs, 613 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  52% ] 0000/0100 VUs  15.6s/30s     20.00 iters/s
+
+running (0m20.0s), 0001/0400 VUs, 632 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  55% ] 0001/0100 VUs  16.6s/30s     20.00 iters/s
+
+running (0m21.0s), 0001/0400 VUs, 652 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  59% ] 0001/0100 VUs  17.6s/30s     20.00 iters/s
+
+running (0m22.0s), 0002/0400 VUs, 671 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  62% ] 0002/0100 VUs  18.6s/30s     20.00 iters/s
+
+running (0m23.0s), 0000/0400 VUs, 693 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  65% ] 0000/0100 VUs  19.6s/30s     20.00 iters/s
+
+running (0m24.0s), 0002/0400 VUs, 711 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  69% ] 0002/0100 VUs  20.6s/30s     20.00 iters/s
+
+running (0m25.0s), 0001/0400 VUs, 732 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  72% ] 0001/0100 VUs  21.6s/30s     20.00 iters/s
+
+running (0m26.0s), 0000/0400 VUs, 753 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  75% ] 0000/0100 VUs  22.6s/30s     20.00 iters/s
+
+running (0m27.0s), 0002/0400 VUs, 771 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  79% ] 0002/0100 VUs  23.6s/30s     20.00 iters/s
+
+running (0m28.0s), 0000/0400 VUs, 793 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  82% ] 0000/0100 VUs  24.6s/30s     20.00 iters/s
+
+running (0m29.0s), 0001/0400 VUs, 812 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  85% ] 0001/0100 VUs  25.6s/30s     20.00 iters/s
+
+running (0m30.0s), 0001/0400 VUs, 832 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  89% ] 0001/0100 VUs  26.6s/30s     20.00 iters/s
+
+running (0m31.0s), 0001/0400 VUs, 852 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  92% ] 0001/0100 VUs  27.6s/30s     20.00 iters/s
+
+running (0m32.0s), 0001/0400 VUs, 872 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  95% ] 0001/0100 VUs  28.6s/30s     20.00 iters/s
+
+running (0m33.0s), 0002/0400 VUs, 891 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other          [  99% ] 0002/0100 VUs  29.6s/30s     20.00 iters/s
+
+     data_received..........................: 601 kB 18 kB/s
+     data_sent..............................: 573 kB 17 kB/s
+     http_req_blocked.......................: avg=791.38µs min=824ns    med=5.71µs   p(90)=1.86ms   p(95)=2.32ms   p(99)=15.28ms max=26.19ms count=1402
+     http_req_connecting....................: avg=738.78µs min=0s       med=0s       p(90)=1.73ms   p(95)=2.16ms   p(99)=14.14ms max=25.56ms count=1402
+     http_req_duration......................: avg=681.39ms min=7.12ms   med=78.29ms  p(90)=2.59s    p(95)=3.64s    p(99)=4.19s   max=4.28s   count=1402
+       { expected_response:true }...........: avg=276.79ms min=7.12ms   med=70.23ms  p(90)=1.16s    p(95)=1.78s    p(99)=3.07s   max=4.27s   count=1202
+     ✓ { name:hot_withdraw }................: avg=2.55s    min=592.51ms med=2.41s    p(90)=4.03s    p(95)=4.16s    p(99)=4.24s   max=4.28s   count=300 
+     ✓ { name:other_read }..................: avg=143.41ms min=7.12ms   med=13ms     p(90)=473.33ms p(95)=902.25ms p(99)=2.13s   max=2.31s   count=314 
+     ✓ { name:other_withdraw }..............: avg=425.26ms min=79.33ms  med=109.52ms p(90)=1.61s    p(95)=2.92s    p(99)=3.77s   max=4.27s   count=287 
+     ✓ { scenario:hot_withdraw }............: avg=1.28s    min=8.21ms   med=358.79ms p(90)=3.7s     p(95)=4.03s    p(99)=4.22s   max=4.28s   count=600 
+     ✓ { scenario:other }...................: avg=278.01ms min=7.12ms   med=96.81ms  p(90)=674.39ms p(95)=2.05s    p(99)=3.54s   max=4.27s   count=601 
+     http_req_failed........................: 14.26% 200 out of 1402
+     ✓ { scenario:hot_withdraw }............: 33.33% 200 out of 600
+     ✓ { scenario:other }...................: 0.00%  0 out of 601
+     http_req_receiving.....................: avg=240.86µs min=29.47µs  med=124.85µs p(90)=461.07µs p(95)=619.84µs p(99)=1.4ms   max=12.03ms count=1402
+     http_req_sending.......................: avg=87.18µs  min=3.69µs   med=34.01µs  p(90)=106.65µs p(95)=158.31µs p(99)=1.7ms   max=2.55ms  count=1402
+     http_req_tls_handshaking...............: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s      max=0s      count=1402
+     http_req_waiting.......................: avg=681.06ms min=6.95ms   med=77.92ms  p(90)=2.59s    p(95)=3.64s    p(99)=4.19s   max=4.28s   count=1402
+     http_reqs..............................: 1402   42.052599/s
+     iteration_duration.....................: avg=2.37s    min=8.69ms   med=115.58ms p(90)=7.37s    p(95)=7.9s     p(99)=8.22s   max=8.28s   count=901 
+     iterations.............................: 901    27.025244/s
+     status_by_request......................: 901    27.025244/s
+     ✓ { name:hot_withdraw,status:200 }.....: 100    2.999472/s
+     ✓ { name:hot_withdraw,status:400 }.....: 200    5.998944/s
+     ✓ { name:hot_withdraw,status:401 }.....: 0      0/s
+     ✓ { name:hot_withdraw,status:409 }.....: 0      0/s
+     ✓ { name:hot_withdraw,status:500 }.....: 0      0/s
+     ✓ { name:other_read,status:200 }.......: 314    9.418342/s
+     ✓ { name:other_read,status:400 }.......: 0      0/s
+     ✓ { name:other_read,status:401 }.......: 0      0/s
+     ✓ { name:other_read,status:409 }.......: 0      0/s
+     ✓ { name:other_read,status:500 }.......: 0      0/s
+     ✓ { name:other_withdraw,status:200 }...: 287    8.608485/s
+     ✓ { name:other_withdraw,status:400 }...: 0      0/s
+     ✓ { name:other_withdraw,status:401 }...: 0      0/s
+     ✓ { name:other_withdraw,status:409 }...: 0      0/s
+     ✓ { name:other_withdraw,status:500 }...: 0      0/s
+     vus....................................: 1      min=0           max=311
+     vus_max................................: 400    min=400         max=400
+
+
+running (0m33.3s), 0000/0400 VUs, 901 complete and 0 interrupted iterations
+hot_withdraw ✓ [ 100% ] 300 VUs        0m08.3s/2m0s  300/300 iters, 1 per VU
+other        ✓ [ 100% ] 0000/0100 VUs  30s           20.00 iters/s
