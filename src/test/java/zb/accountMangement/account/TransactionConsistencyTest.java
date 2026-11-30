@@ -215,8 +215,9 @@ class TransactionConsistencyTest extends ApiTest {
 		assertThat(ledgerOf(account)).containsExactly(
 				"DEPOSIT 100000 100000", "WITHDRAW -30000 70000", "TRANSFER_OUT -20000 50000", "TRANSFER_IN 5000 55000");
 		assertThat(ledgerOf(otherAccount)).containsExactly("TRANSFER_IN 20000 20000", "TRANSFER_OUT -5000 15000");
-		assertThat(balanceOf(account)).isEqualTo(55_000).isEqualTo(ledgerSum(account));
-		assertThat(balanceOf(otherAccount)).isEqualTo(15_000).isEqualTo(ledgerSum(otherAccount));
+		assertThat(balanceOf(account)).isEqualTo(55_000);
+		assertThat(balanceOf(otherAccount)).isEqualTo(15_000);
+		assertNoMismatches(account, otherAccount);
 	}
 
 	@Test

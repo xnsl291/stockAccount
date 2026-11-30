@@ -2,6 +2,7 @@ package zb.accountMangement.support;
 
 import tools.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,9 @@ import zb.accountMangement.common.type.RoleType;
 import zb.accountMangement.member.model.VerificationPurpose;
 import zb.accountMangement.member.model.entity.Member;
 import zb.accountMangement.member.repository.MemberRepository;
+import zb.accountMangement.reconciliation.model.CheckResult;
+import zb.accountMangement.reconciliation.model.Mismatch;
+import zb.accountMangement.reconciliation.service.ReconciliationService;
 import zb.accountMangement.stock.model.entity.Stock;
 import zb.accountMangement.stock.repository.StockRepository;
 
@@ -62,6 +66,8 @@ public abstract class ApiTest extends IntegrationTest {
 	protected JwtTokenProvider jwtTokenProvider;
 	@Autowired
 	protected StockRepository stockRepository;
+	@Autowired
+	private ReconciliationService reconciliationService;
 
 	protected Member saveMember() {
 		return memberRepository.save(Member.builder()
@@ -84,6 +90,21 @@ public abstract class ApiTest extends IntegrationTest {
 		postJson("/api/transactions/deposit", owner, Map.of("accountId", account.getId(), "amount", balance))
 				.andExpect(status().isOk());
 		return account;
+	}
+
+	/**
+	 * 이 계좌들에 대사 불일치가 하나도 없음. 테스트 DB는 테스트끼리 같이 쓰고 비우지 않으므로 다른 계좌의 불일치는 보지 않음
+	 */
+	protected void assertNoMismatches(Account... accounts) {
+		List<Long> ids = Arrays.stream(accounts).map(Account::getId).toList();
+		List<CheckResult> results = reconciliationService.findMismatches();
+		assertThat(results)
+				.as("다른 테스트가 남긴 불일치로 결과가 잘리면 이 계좌가 빠져도 통과하므로 잘리지 않아야 함")
+				.allMatch(result -> result.total() == result.mismatches().size());
+		List<Mismatch> mine = results.stream().flatMap(result -> result.mismatches().stream())
+				.filter(mismatch -> mismatch.accountId() != null && ids.contains(mismatch.accountId()))
+				.toList();
+		assertThat(mine).isEmpty();
 	}
 
 	protected long balanceOf(Account account) {

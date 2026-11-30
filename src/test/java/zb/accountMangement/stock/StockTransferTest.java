@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionStatus;
@@ -22,9 +21,6 @@ import zb.accountMangement.account.model.entity.Account;
 import zb.accountMangement.common.type.RoleType;
 import zb.accountMangement.member.model.entity.Member;
 import zb.accountMangement.stock.model.entity.Stock;
-import zb.accountMangement.reconciliation.model.CheckResult;
-import zb.accountMangement.reconciliation.model.Mismatch;
-import zb.accountMangement.reconciliation.service.ReconciliationService;
 import zb.accountMangement.stock.model.entity.StockBalance;
 import zb.accountMangement.stock.repository.StockBalanceRepository;
 import zb.accountMangement.stock.repository.TradingRepository;
@@ -44,10 +40,6 @@ class StockTransferTest extends ApiTest {
 	StockBalanceRepository stockBalanceRepository;
 	@Autowired
 	TradingRepository tradingRepository;
-	@Autowired
-	JdbcTemplate jdbcTemplate;
-	@Autowired
-	ReconciliationService reconciliationService;
 	@Autowired
 	PlatformTransactionManager transactionManager;
 
@@ -79,8 +71,9 @@ class StockTransferTest extends ApiTest {
 				.andExpect(status().isOk()).andExpect(content().string("이체완료"));
 
 		// 수수료는 2,000원 x 4주의 1%인 80원
-		assertThat(balanceOf(senderAccount)).isEqualTo(senderBalance - 80).isEqualTo(ledgerSum(senderAccount));
+		assertThat(balanceOf(senderAccount)).isEqualTo(senderBalance - 80);
 		assertThat(balanceOf(receiverAccount)).isEqualTo(receiverBalance);
+		assertNoMismatches(senderAccount, receiverAccount);
 		assertThat(holding(senderAccount, stock)).get().extracting(StockBalance::getQuantity, StockBalance::getAvgPrice)
 				.containsExactly(6, 1_000L);
 		// 받는 쪽이 2,000원에 산 4주와 1,000원에 넘겨받은 4주의 평균
@@ -228,12 +221,7 @@ class StockTransferTest extends ApiTest {
 		transfer(member, account, otherAccount, stock, 1).andExpect(status().isOk());
 
 		assertThat(balanceOf(account)).isEqualTo(1_000 - 99);
-		List<CheckResult> results = reconciliationService.findMismatches();
-		assertThat(results)
-				.as("다른 테스트가 남긴 불일치로 결과가 잘리면 이 계좌가 빠져도 통과하므로 잘리지 않아야 함")
-				.allMatch(result -> result.total() == result.mismatches().size());
-		assertThat(results).flatExtracting(CheckResult::mismatches).extracting(Mismatch::accountId)
-				.doesNotContain(account.getId(), otherAccount.getId());
+		assertNoMismatches(account, otherAccount);
 	}
 
 	@Test
@@ -258,9 +246,9 @@ class StockTransferTest extends ApiTest {
 				.andExpect(status().isOk());
 
 		// 매수 300,000 + 수수료 45, 매도 125,000 - 수수료 18, 이체 수수료 625(12,500원 x 5주의 1%), 출금 50,000
-		assertThat(balanceOf(account)).isEqualTo(1_000_000 - 300_045 + 124_982 - 625 - 50_000).isEqualTo(ledgerSum(account));
+		assertThat(balanceOf(account)).isEqualTo(1_000_000 - 300_045 + 124_982 - 625 - 50_000);
 		// 9,300원 x 20주 매수 186,000 + 수수료 27
-		assertThat(balanceOf(otherAccount)).isEqualTo(500_000 - 186_027).isEqualTo(ledgerSum(otherAccount));
+		assertThat(balanceOf(otherAccount)).isEqualTo(500_000 - 186_027);
 		assertThat(accountRepository.findById(account.getId()).orElseThrow().getHeldAmount()).isZero();
 		assertThat(accountRepository.findById(otherAccount.getId()).orElseThrow().getHeldAmount()).isZero();
 		assertThat(holding(account, stock)).get().extracting(StockBalance::getQuantity, StockBalance::getHeldQuantity)
@@ -268,6 +256,7 @@ class StockTransferTest extends ApiTest {
 		assertThat(holding(otherAccount, stock)).get().extracting(StockBalance::getQuantity).isEqualTo(25);
 		assertThat(tradesOf(account)).containsExactly(
 				"BUY FILLED 30", "BUY CANCELLED 10", "SELL FILLED 10", "TRANSFER FILLED -5");
+		assertNoMismatches(account, otherAccount);
 	}
 
 	@Test
@@ -331,11 +320,6 @@ class StockTransferTest extends ApiTest {
 
 	private Optional<StockBalance> holding(Account account, Stock stock) {
 		return stockBalanceRepository.findByAccountIdAndStockId(account.getId(), stock.getId());
-	}
-
-	private long ledgerSum(Account account) {
-		return jdbcTemplate.queryForObject(
-				"select coalesce(sum(amount), 0) from transaction where account_id = ?", Long.class, account.getId());
 	}
 
 	private List<String> tradesOf(Account account) {
